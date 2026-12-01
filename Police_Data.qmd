@@ -1,0 +1,25 @@
+---
+title: "Police Data"
+format: html
+---
+```{r}
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD")
+)
+```
+
+```{sql}
+
+--| connection: con_traffic
+
+ 
+
+all your SQL code goes here
+
+ 
+
+```
