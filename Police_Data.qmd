@@ -3,6 +3,7 @@ title: "Police Data"
 format: html
 ---
 ```{r}
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
 con_traffic <- DBI::dbConnect(
   RMariaDB::MariaDB(),
   dbname = "traffic",
