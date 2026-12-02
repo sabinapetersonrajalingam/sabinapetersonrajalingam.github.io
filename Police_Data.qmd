@@ -1,26 +1,72 @@
 ---
 title: "Police Data"
 format: html
+execute: 
+  warning: false 
+  message: false
 ---
 ```{r}
 Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+
 con_traffic <- DBI::dbConnect(
-  RMariaDB::MariaDB(),
-  dbname = "traffic",
-  host = Sys.getenv("TRAFFIC_HOST"),
-  user = Sys.getenv("TRAFFIC_USER"),
-  password = Sys.getenv("TRAFFIC_PWD")
+RMariaDB::MariaDB(),
+dbname = "traffic",
+host = "traffic.st47s.com",
+user = Sys.getenv("TRAFFIC_USER"),
+password = Sys.getenv("TRAFFIC_PWD")
 )
 ```
 
 ```{sql}
+--| connection: con_traffic
+--| output.var: "age_counts"
 
+SELECT 
+  CASE
+    WHEN subject_age < 18 THEN 'Under 18'
+    WHEN subject_age BETWEEN 18 AND 24 THEN '18-24'
+    WHEN subject_age BETWEEN 25 AND 34 THEN '25-34'
+    WHEN subject_age BETWEEN 35 AND 49 THEN '35-49'
+    WHEN subject_age BETWEEN 50 AND 64 THEN '50-64'
+    WHEN subject_age >= 65 THEN '65+'
+    ELSE 'Age Unknown'
+  END AS age_group,
+  COUNT(*) AS num_stops
+FROM mn_saint_paul_2020_04_01
+WHERE subject_age IS NOT NULL
+GROUP BY age_group
+ORDER BY num_stops DESC;
+```
+
+```{r}
+library(ggplot2)
+library(dplyr)
+library(forcats)
+
+age_counts |>
+  mutate(age_group = 
+    fct_relevel(age_group, 
+      "Under 18", 
+      "18-24", 
+      "25-34", 
+      "35-49", 
+      "50-64", 
+      "65+")) |>
+  ggplot(aes(x = age_group, y = num_stops)) +
+  geom_col(fill = "dark blue") +
+  labs(title = "Police Traffic Stops in Saint Paul MN by Age Group",
+       x = "Age group",
+       y = "Number of stops")
+```
+
+SUMMARIZE THIS 
+
+```{sql}
 --| connection: con_traffic
 
- 
-
-all your SQL code goes here
-
- 
+SELECT region
+       COUNT(*) AS num_stops
+FROM ca_los_angeles_2020_04_01
+GROUP BY region;
 
 ```
