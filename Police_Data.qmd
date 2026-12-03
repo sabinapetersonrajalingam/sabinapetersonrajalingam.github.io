@@ -17,10 +17,7 @@ password = Sys.getenv("TRAFFIC_PWD")
 )
 ```
 
-```{sql}
---| connection: con_traffic
---| output.var: "age_counts"
-
+```{sql, connection=con_traffic, output.var="age_counts"} 
 SELECT 
   CASE
     WHEN subject_age < 18 THEN 'Under 18'
@@ -28,14 +25,70 @@ SELECT
     WHEN subject_age BETWEEN 25 AND 34 THEN '25-34'
     WHEN subject_age BETWEEN 35 AND 49 THEN '35-49'
     WHEN subject_age BETWEEN 50 AND 64 THEN '50-64'
-    WHEN subject_age >= 65 THEN '65+'
-    ELSE 'Age Unknown'
+    ELSE '65+'
   END AS age_group,
   COUNT(*) AS num_stops
 FROM mn_saint_paul_2020_04_01
 WHERE subject_age IS NOT NULL
 GROUP BY age_group
 ORDER BY num_stops DESC;
+```
+
+
+```{sql, connection=con_traffic} 
+SELECT 
+  SUBSTR(date, 1, 4) AS year, 
+  COUNT(*) AS tot_citations
+FROM fl_statewide_2020_04_01
+WHERE citation_issued > 0 AND 
+  SUBSTR(date, 1, 4) IS NOT NULL
+GROUP BY SUBSTR(date, 1, 4)
+ORDER BY year;
+```
+
+
+```{sql, connection=con_traffic} 
+SELECT MAX(date) AS max_date
+FROM fl_statewide_2020_04_01
+WHERE SUBSTR(date, 1, 4) = 2018;
+```
+
+
+
+```{sql, connection=con_traffic, output.var="state_citations"} 
+SELECT 'FL' AS location, COUNT(*) AS citations_2014
+FROM fl_statewide_2020_04_01
+WHERE SUBSTR(date, 1, 4) = '2014'
+  AND citation_issued = 1
+
+UNION ALL
+
+SELECT 'WA' AS location, COUNT(*) AS citations_2014
+FROM wa_statewide_2020_04_01
+WHERE SUBSTR(date, 1, 4) = '2014'
+  AND citation_issued = 1
+
+UNION ALL
+
+SELECT 'TX' AS location, COUNT(*) AS citations_2014
+FROM tx_statewide_2020_04_01
+WHERE SUBSTR(date, 1, 4) = '2014'
+  AND citation_issued = 1
+
+
+```
+
+
+```{r}
+library(ggplot2)
+library(dplyr)
+
+state_citations |>
+  ggplot(aes(x = location, y = citations_2014), color = location) +
+  geom_col(fill = "darkblue") +
+  labs(title = "Police Traffic Stops in Saint Paul, MN by Age Group",
+       x = "Age group",
+       y = "Number of stops")
 ```
 
 ```{r}
@@ -59,14 +112,8 @@ age_counts |>
        y = "Number of stops")
 ```
 
-SUMMARIZE THIS 
 
-```{sql}
---| connection: con_traffic
-
-SELECT region
-       COUNT(*) AS num_stops
-FROM ca_los_angeles_2020_04_01
-GROUP BY region;
-
+```{r}
+library(DBI)
+dbDisconnect(con_traffic, shutdown = TRUE)
 ```
