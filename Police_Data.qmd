@@ -5,6 +5,11 @@ execute:
   warning: false 
   message: false
 ---
+
+INTRO 
+CITATION 
+EXPLAINATION OF UNDERSTANDING GROUPING OF AGE
+
 ```{r}
 Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
 
@@ -34,6 +39,52 @@ GROUP BY age_group
 ORDER BY num_stops DESC;
 ```
 
+```{r}
+library(ggplot2)
+library(dplyr)
+library(forcats)
+
+age_counts |>
+  mutate(age_group = 
+    fct_relevel(age_group, 
+      "Under 18", 
+      "18-24", 
+      "25-34", 
+      "35-49", 
+      "50-64", 
+      "65+")) |>
+  ggplot(aes(x = age_group, y = num_stops)) +
+  geom_col(fill = "dark blue") +
+  labs(title = "Police Traffic Stops in Saint Paul MN by Age Group",
+       x = "Age group",
+       y = "Number of stops")
+```
+
+```{sql, connection=con_traffic}
+SELECT
+  subject_race,
+  CASE
+    WHEN subject_age < 18 THEN 'Under 18'
+    WHEN subject_age BETWEEN 18 AND 24 THEN '18-24'
+    WHEN subject_age BETWEEN 25 AND 34 THEN '25-34'
+    WHEN subject_age BETWEEN 35 AND 49 THEN '35-49'
+    WHEN subject_age BETWEEN 50 AND 64 THEN '50-64'
+    ELSE '65+'
+  END AS age_group,
+  COUNT(*) AS num_stops
+FROM mn_saint_paul_2020_04_01
+WHERE subject_age IS NOT NULL
+  AND subject_race IS NOT NULL
+GROUP BY subject_race, age_group
+ORDER BY subject_race, num_stops DESC;
+```
+
+
+
+
+
+
+CITATIONS ISSUED
 
 ```{sql, connection=con_traffic} 
 SELECT 
@@ -75,7 +126,6 @@ FROM tx_statewide_2020_04_01
 WHERE SUBSTR(date, 1, 4) = '2014'
   AND citation_issued = 1
 
-
 ```
 
 
@@ -86,30 +136,9 @@ library(dplyr)
 state_citations |>
   ggplot(aes(x = location, y = citations_2014), color = location) +
   geom_col(fill = "darkblue") +
-  labs(title = "Police Traffic Stops in Saint Paul, MN by Age Group",
-       x = "Age group",
-       y = "Number of stops")
-```
-
-```{r}
-library(ggplot2)
-library(dplyr)
-library(forcats)
-
-age_counts |>
-  mutate(age_group = 
-    fct_relevel(age_group, 
-      "Under 18", 
-      "18-24", 
-      "25-34", 
-      "35-49", 
-      "50-64", 
-      "65+")) |>
-  ggplot(aes(x = age_group, y = num_stops)) +
-  geom_col(fill = "dark blue") +
-  labs(title = "Police Traffic Stops in Saint Paul MN by Age Group",
-       x = "Age group",
-       y = "Number of stops")
+  labs(title = "Number of Citations Issued in Each State",
+       x = "State",
+       y = "Number of citations")
 ```
 
 
