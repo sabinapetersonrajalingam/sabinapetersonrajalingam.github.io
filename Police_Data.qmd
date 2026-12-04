@@ -6,9 +6,12 @@ execute:
   message: false
 ---
 
-INTRO 
-CITATION 
-EXPLAINATION OF UNDERSTANDING GROUPING OF AGE
+The data used in this project comes from the [The Stanford Open Policing Project](https://openpolicing.stanford.edu/) which is a national repository containing information on traffice stops and the interactions bewteen police and citizens. This data repository contains 88 data tables of different cities across the nation. Each data table contains different pieces of information however most of them have information of type of stop, subject race, subject age, subject sex, and location. 
+
+Thank you to the Stanford researchers that have collected this data and to Professor Hardin for providing this data.
+
+I was really interested in analyzing the age of the citizens who were pulled over or cautioned on the road. From my previous knowledge and bias, I originally expected that the age group that had the highest number of stops to be people within the ages of 18-24. I remember when I was in high school some people would brag about how fast they were driving and whether or not that was true I connected a younger age with more a reckless driving style, which would theoretically lead to more of those people being pulled over. So, using the Stanford data I decided to analyze the data by focusing on age.
+
 
 ```{r}
 Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
@@ -22,11 +25,14 @@ password = Sys.getenv("TRAFFIC_PWD")
 )
 ```
 
+
+The code below analyzes the data set from Saint Paul, Minnesota. I split the age into 5 different subgroups from minors to 65+ using an range of around 10 years in each group. 
+
 ```{sql, connection=con_traffic, output.var="age_counts"} 
 SELECT 
   CASE
     WHEN subject_age < 18 THEN 'Under 18'
-    WHEN subject_age BETWEEN 18 AND 24 THEN '18-24'
+    WHEN subject_age BETWEEN 0 AND 24 THEN '18-24'
     WHEN subject_age BETWEEN 25 AND 34 THEN '25-34'
     WHEN subject_age BETWEEN 35 AND 49 THEN '35-49'
     WHEN subject_age BETWEEN 50 AND 64 THEN '50-64'
@@ -47,20 +53,21 @@ library(forcats)
 age_counts |>
   mutate(age_group = 
     fct_relevel(age_group, 
-      "Under 18", 
-      "18-24", 
-      "25-34", 
-      "35-49", 
-      "50-64", 
-      "65+")) |>
+      "Under 18", "18-24", "25-34", "35-49", "50-64", "65+")) |>
   ggplot(aes(x = age_group, y = num_stops)) +
   geom_col(fill = "dark blue") +
   labs(title = "Police Traffic Stops in Saint Paul MN by Age Group",
        x = "Age group",
-       y = "Number of stops")
+       y = "Number of stops",
+       sustitle = "Figure 1")
 ```
 
-```{sql, connection=con_traffic}
+According to the Figure 1, the age group that had the largest number of stops was the 25-34 years old group. However, groups 18-24 and 25-34 have similar number of stops in relation to the other groups. Although I was initially surprised, I can make the inference that perhaps fewer people who are 18-24 have vehicles. It would be interesting to follow that claim if we had vehicle data and data on how frequently each age group drove. 
+
+EXPLAIN THE NEXT IDEA AND PLOT
+
+
+```{sql, connection=con_traffic, output.var="race_age_counts"}
 SELECT
   subject_race,
   CASE
@@ -78,6 +85,24 @@ WHERE subject_age IS NOT NULL
 GROUP BY subject_race, age_group
 ORDER BY subject_race, num_stops DESC;
 ```
+
+```{r}
+library(ggplot2)
+library(dplyr)
+library(forcats)
+
+race_age_counts |>
+  mutate(age_group = 
+    fct_relevel(age_group, 
+      "Under 18", "18-24", "25-34", "35-49", "50-64", "65+")) |>
+  ggplot(aes(x = subject_race, y = num_stops, fill = age_group)) +
+  geom_col(position = "dodge") +
+  labs(title = "Police Traffic Stops in Saint Paul based on Race and Age",
+       x = "Race",
+       y = "Number of stops",
+       fill = "Age group")
+```
+
 
 
 
