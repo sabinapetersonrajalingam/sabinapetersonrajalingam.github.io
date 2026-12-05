@@ -18,11 +18,11 @@ uk_weather <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience
 ```
 
 
-In the UK, the weather is varied: some months bring very high temperatures, while others are cold. July is known to be one of the months whose weather has changed the most over the years. Using weather data from the 1940s to the 2020s from several weather stations around the UK, I hope to compare rainfall with maximum temperature in July of each year. Rain can occur at both low and high temperatures, how can we begin to understand this relationship?
+In the UK, the weather is varied: some months bring very high temperatures, while others are cold. July is known to be one of the months whose weather has changed the most over the years. Using weather data from the 1940s to the 2020s from several weather stations around the UK, I hope to compare rainfall with maximum temperature in July of each year. Rain can occur at both low and high temperatures, how can we begin to understand the relationship bewteen rainfall and temperature?
 
 My research question: Is there a correlation between maximum temperature and total rainfall in July?
 
-To understand this question, I have chosen to focus on two stations: Heathrow and Lerwick. Heathrow is a station that is not far from central London, whereas Lerwick is the most northern station in the UK. I thought it would be interesting to compare the data of these two stations. 
+To understand the question, I have chosen to focus on two stations: Heathrow and Lerwick. Heathrow is a station that is not far from central London, whereas Lerwick is the most northern station in the UK. I thought it would be interesting to compare the data of these two stations. 
 
 ## Station Heathrow 
 
@@ -49,21 +49,20 @@ ggplot(heathrow_july, aes(x = tmax, y = rain))+
   theme(plot.caption = element_text(hjust = 0)) 
 ```
 
-Figure 1 illustrates the relationship between maximum temperature in July and rainfall at the Heathrow Station. The general trend shows that as the maximum temperature increases, the rainfall decreases. 
+Figure 1 illustrates the relationship between maximum temperature in July and rainfall at the Heathrow Station. The general trend shows larger temperatures are associated with less rainfall, however, we cannot determination that there is a causal relationship between the two vairables.
 
 ```{r}
 correlation_heathrow <- heathrow_july |>
   summarize(r = cor(tmax, rain)) |>
   pull(r)
-cat("The calculated correlation between rainfall and maximum temperature at Heathrow station is: ", correlation_heathrow)
-
+cat("The calculated correlation between rainfall and maximum temperature at Heathrow\n station is: ", correlation_heathrow)
 ```
 
 
 
 ## Hypothesis Testing
 
-To begin our investigation of the research question, we need to test the null hypothesis. In this scenario, we are testing whether or not the rainfall and maximum temperature happen just by random chance or if they are correlated.
+To begin our investigation of the research question, we need to test the null hypothesis. In our scenario, we are testing whether or not the rainfall and maximum temperature happen just by random chance or if they are correlated.
 
 
 ```{r}
@@ -101,7 +100,7 @@ ggplot(shuffle_plot_heathrow, aes(x = shuffle_temp, y = rain)) +
 
 ```
 
-Figure 2 represents the shuffled maximum temperatures vs the rainfall when the temperatures are shuffled once. In simple terms, this means that the assigned maximum temperatures have been shuffled randomly. In the graph above we can see that the shuffled temperatures don't have a similar negative correlation as the original graph. To understand more we need to map the shuffle function multiple times. By mapping we are iterating this shuffling correlation function a thousand times which will give us lots of data points.
+Figure 2 represents the shuffled maximum temperatures vs the rainfall when the temperatures are shuffled once. In simple terms, the assigned maximum temperatures have been shuffled randomly. In the graph above we can see that the shuffled temperatures don't have a similar negative correlation as the original graph. To understand more we need to map the shuffle function multiple times. By mapping we are iterating the shuffling correlation function a thousand times which will give us lots of data points.
 
 ```{r}
 set.seed(47)
@@ -131,7 +130,7 @@ shuffled_heathrow |>
 
 ```
 
-Figure 3 represents the mapped correlation values for rainfall and maximum temperature in July at Heathrow Station. The mapping line of code applies the shuffle_correlation function a thousand times which shuffles the temperatures a thousand times and then spits out 1 correlation value for each shuffle. As we can see, the red line to the left of the histogram is far from the correlation values. The red line represents the original observed correlation value which was calculated to be -0.483. Since the correlation is far from the correlation calculated by the random shuffling temperature, we can make the conclusion that there is a negative correlation: As maximum temperature increases in July, the rainfall decreases.
+Figure 3 represents the mapped correlation values for rainfall and maximum temperature in July at Heathrow Station. The mapping line of code applies the shuffle_correlation function a thousand times which shuffles the temperatures a thousand times and then spits out 1 correlation value for each shuffle. As we can see, the red line to the left of the histogram is far from the correlation values. The red line represents the original observed correlation value which was calculated to be -0.483. Since the correlation is far from the correlation calculated by the random shuffling temperature, we can make the conclusion that there is a negative correlation: In July, larger temperature values are associated with less rainfall.
 
 #### P-Value
 ```{r}
@@ -168,7 +167,7 @@ Figure 4 above shows a plot of the maximum temperatures during July vs the rainf
 correlation_lerwick <- lerwick_july |>
   summarize(r = cor(tmax, rain)) |>
   pull(r)
-cat("The calculated correlation between rainfall and maximum temperature at Lerwick station is: ", correlation_lerwick)
+cat("The calculated correlation between rainfall and maximum temperature at Lerwick\n station is: ", correlation_lerwick)
 ```
 
 ## Applying Hypothesis Testing to Lerwick Data
@@ -219,7 +218,7 @@ shuffled_lerwick |>
   theme(plot.caption = element_text(hjust = 0)) 
 ```
 
-While the process of mapping and iterating the shuffle function was similar to the Heathrow Data, Figure 6 illustrates how the relationship between temperature and rainfall was different in the two stations. The red correlation value which is -0.059 overlaps with correlation of shuffled temperatures vs rainfall. Unlike Figure 3, we are unable to make the conclusion that there is a distinct relationship between rainfall and maximum temperature because the correlation falls in the region where randomness could have occurred - less than 0.1 away from the peak. Since the correlation values falls in this region, we need more information/cannot make a conclusion that these two variables depend on each other directly.
+While the process of mapping and iterating the shuffle function was similar to the Heathrow Data, Figure 6 illustrates how the relationship between temperature and rainfall was different in the two stations. The red correlation value which is -0.059 overlaps with correlation of shuffled temperatures vs rainfall. Unlike Figure 3, we are unable to make the conclusion that there is a distinct relationship between rainfall and maximum temperature because the correlation falls in the region where randomness could have occurred - less than 0.1 away from the peak. Since the correlation values fall in the region where randomness could have occured, we need more information/cannot make a conclusion that these two variables depend on each other directly.
 
 #### P-Value
 
@@ -228,7 +227,8 @@ shuffled_lerwick |>
   summarize(p_value = mean(abs(correlation) >= abs(correlation_lerwick)))
 ```
 
-According to statistics, if the p value is greater than a value of 0.05, then that data fails to reject the null hypothesis. In this scenario the value of the p value calculated above is 0.548 which is a lot greater than 0.05, and there we cannot reject the idea of randomness.
+According to statistics, if the p value is greater than a value of 0.05, then that data fails to reject the null hypothesis. In our scenario the value of the p value calculated above is 0.548 which is a lot greater than 0.05, and there we cannot reject the idea of randomness.
 
 # Conclusion 
+
 My original research question was intended to investigate if there has been a relationship between rainfall and maximum temperature in the UK from 1930s-2024 in the month of July. Using two stations far from each other I was able to find different results. In the Heathrow Station, there was a correlation between rainfall and maximum temperature in July. Generally as the maximum temperature increased, the rainfall decreased. The observed data shows a correlation or association, not necessarily a causation. When performing hypothesis testing, we reject the null hypothesis. However, Lerwick Station was quite different. There was no strong correlation between rainfall and maximum temperature and therefore we fail to reject the null hypothesis. In other words, the observed correlation is consistent with the correlation that random shuffling produces.
