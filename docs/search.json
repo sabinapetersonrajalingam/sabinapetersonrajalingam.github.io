@@ -25,7 +25,7 @@
     "href": "simpson_episodes.html",
     "title": "Simpson Episodes",
     "section": "",
-    "text": "This data set analyzes the episodes from the TV show The Simpsons. Episodes and script lines have been filtered to only include episodes from 2010 to 2016. The data contains information about the imdb rating, voting, number in the series, season, title, views, and more.\nThis dataset is a Simpsons Dataset from Kaggle which was made available to the public by Prashant Banerjee. Thank you to Nicolas Foss, Ed.D., MS with Iowa HHS who curated the data set in linked in TidyTuesday\n\nlibrary(tidyverse)\nlibrary(ggplot2)\n\nsimpsons_episodes &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-02-04/simpsons_episodes.csv')\n\n\nggplot(simpsons_episodes, aes(x = views, y = imdb_rating)) + \n    geom_point() +\n    labs(title = \"Rating vs Views of Simpsons Episodes\" )\n\n\n\n\n\n\n\n\nThe graph compares the imdb rating to the views of each Simpson episode within the data set. While most of the data points are skewed to the right side, there are a handful of episodes that have 0 or close to 0 views, yet relatively good ratings. Overall, the greater the number of views, the greater the rating is."
+    "text": "The Simpsons Episodes data set contains information on the episodes from the TV show The Simpsons. Episodes and script lines have been filtered to only include episodes from 2010 to 2016. The data contains information about the imdb rating, voting, number in the series, season, title, views, and more.\nlibrary(tidyverse)\nlibrary(ggplot2)\n\nsimpsons_episodes &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-02-04/simpsons_episodes.csv')\nggplot(simpsons_episodes, aes(x = views, y = imdb_rating)) + \n    geom_point() +\n    labs(title = \"Rating vs Views of Simpsons Episodes\", subtitle = \"Figure 1\" )\nFigure 1 compares the imdb rating to the views of each Simpson episode within the data set. While most of the data points are skewed to the right side, there are a handful of episodes that have 0 or close to 0 views, yet relatively good ratings. Overall, the greater the number of views, the greater the rating is."
   },
   {
     "objectID": "office_lines.html",
@@ -172,6 +172,13 @@
     "href": "breed_rank.html#references",
     "title": "Breed Rankings",
     "section": "References",
-    "text": "References\nThe Breed Rank data comes from Breed Rankings Dataset from Kkakey courtesy of American Kennel Club. The data has been made available by KKakey through the TidyTuesday Data Link"
+    "text": "References\nThe Breed Rank data comes from Breed Rankings Dataset from Kkakey courtesy of American Kennel Club. The data has been made available by KKakey through the TidyTuesday Data Link\n\nMLA Citation\nAmerican Kennel Club. “American Kennel Club.” American Kennel Club, 2017, https://www.akc.org/. Accessed 5 Dec. 2026."
+  },
+  {
+    "objectID": "simpson_episodes.html#references",
+    "href": "simpson_episodes.html#references",
+    "title": "Simpson Episodes",
+    "section": "References",
+    "text": "References\nThe Simpsons Episodes data set is Simpsons Dataset from Kaggle which was made available to the public by Prashant Banerjee. Thank you to Nicolas Foss, Ed.D., MS with Iowa HHS who curated the data set in linked in TidyTuesday\n\nMLA Citation\nBanerjee, Prashant. “The Simpsons Dataset.” Kaggledatasets, 14 Mar. 2020, https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset. Accessed 5 Dec. 2026."
   }
 ]
