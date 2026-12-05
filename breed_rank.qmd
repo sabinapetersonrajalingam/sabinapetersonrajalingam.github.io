@@ -5,10 +5,8 @@ execute:
   warning: false 
   message: false
 ---
-The Breed Rank data gives information about different types of breek ranks. The specific dataset called breed_rank_all gives information about the ranking of each dog breed recorded from the years 2013 to 2020. There are 195 different types of breeds that this data set contains. 
 
-This data set is a [Breed Rankings Dataset from Kkakey](https://github.com/kkakey/dog_traits_AKC/blob/main/README.md) courtesy of [American Kennel Club](https://www.akc.org/). This data has been made available by KKakey through the [TidyTuesday Data Link](https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-02-01)
-
+The Breed Rank data from the American Kennel Club gives information about different types of breed ranks. The specific dataset called breed_rank_all gives information about the popularity of 195 different types of dog breeds recorded from the years 2013 to 2020. 
 
 
 ```{r}
@@ -23,8 +21,12 @@ breed_rank_all <- readr::read_csv('https://raw.githubusercontent.com/rfordatasci
 ggplot(breed_rank_all, aes(x = `2013 Rank`, y = `2020 Rank`)) + 
     geom_point() +
     geom_abline(slope = 1, intercept = 0, color = "red") +
-    labs(title = "Dog Breed Rankings 2013 vs 2020" )
+    labs(title = "Dog Breed Rankings 2013 vs 2020", subtitle = "Figure 1")
 
 ```
 
-The graph compares the dog breed rankings from the year 2013 to the year 2020. The red slope line attemps to highlight how the ranking between each year doesn't change much. It would be interesting to learn more about which specific breeds are farther away from this trendline.
+Figure 1 above compares the dog breed rankings from the year 2013 and 2020. I graphed the red line with a slope value of 1 to the data. While the red line lies slightly lower than some of the points, it provides a good estimate to the relationship between the 2013 and 2020 rank. In other words, the ranking of the dog breeds did not change much from 2013 to 2020. 
+
+## References 
+
+The Breed Rank data comes from [Breed Rankings Dataset from Kkakey](https://github.com/kkakey/dog_traits_AKC/blob/main/README.md) courtesy of [American Kennel Club](https://www.akc.org/). The data has been made available by KKakey through the [TidyTuesday Data Link](https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-02-01)

@@ -11,7 +11,7 @@
     "href": "breed_rank.html",
     "title": "Breed Rankings",
     "section": "",
-    "text": "The Breed Rank data gives information about different types of breek ranks. The specific dataset called breed_rank_all gives information about the ranking of each dog breed recorded from the years 2013 to 2020. There are 195 different types of breeds that this data set contains.\nThis data set is a Breed Rankings Dataset from Kkakey courtesy of American Kennel Club. This data has been made available by KKakey through the TidyTuesday Data Link\n\nlibrary(tidyverse)\nlibrary(ggplot2)\n\nbreed_rank_all &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2022/2022-02-01/breed_rank.csv')\n\n\nggplot(breed_rank_all, aes(x = `2013 Rank`, y = `2020 Rank`)) + \n    geom_point() +\n    geom_abline(slope = 1, intercept = 0, color = \"red\") +\n    labs(title = \"Dog Breed Rankings 2013 vs 2020\" )\n\n\n\n\n\n\n\n\nThe graph compares the dog breed rankings from the year 2013 to the year 2020. The red slope line attemps to highlight how the ranking between each year doesn’t change much. It would be interesting to learn more about which specific breeds are farther away from this trendline."
+    "text": "The Breed Rank data from the American Kennel Club gives information about different types of breed ranks. The specific dataset called breed_rank_all gives information about the popularity of 195 different types of dog breeds recorded from the years 2013 to 2020.\nlibrary(tidyverse)\nlibrary(ggplot2)\n\nbreed_rank_all &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2022/2022-02-01/breed_rank.csv')\nggplot(breed_rank_all, aes(x = `2013 Rank`, y = `2020 Rank`)) + \n    geom_point() +\n    geom_abline(slope = 1, intercept = 0, color = \"red\") +\n    labs(title = \"Dog Breed Rankings 2013 vs 2020\", subtitle = \"Figure 1\" )\nFigure 1 above compares the dog breed rankings from the year 2013 and 2020. I graphed the red line with a slope value of 1 to the data. While the red line lies slightly lower than some of the points, it provides a good estimate to the relationship between the 2013 and 2020 rank. In other words, the ranking of the dog breeds did not change much from 2013 to 2020."
   },
   {
     "objectID": "about.html",
@@ -166,5 +166,12 @@
     "title": "Stanford Policing Project",
     "section": "",
     "text": "Cox, Wendell. “2014 State Population: Rise of South and West Continues | Newgeography.Com.” Newgeography.Com, https://www.newgeography.com/content/004818-2014-state-population-rise-south-and-west-continues. Accessed 4 Dec. 2026.\n“The Stanford Open Policing Project.” Openpolicing.Stanford.Edu, 2023, https://openpolicing.stanford.edu/. Accessed 4 Dec. 2026.\n\n\nCode\nlibrary(DBI)\ndbDisconnect(con_traffic, shutdown = TRUE)"
+  },
+  {
+    "objectID": "breed_rank.html#references",
+    "href": "breed_rank.html#references",
+    "title": "Breed Rankings",
+    "section": "References",
+    "text": "References\nThe Breed Rank data comes from Breed Rankings Dataset from Kkakey courtesy of American Kennel Club. The data has been made available by KKakey through the TidyTuesday Data Link"
   }
 ]

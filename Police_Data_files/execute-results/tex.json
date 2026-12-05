@@ -1,0 +1,17 @@
+{
+  "hash": "24a6707a20cd014fa6924cb3fbcf3fd3",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Police Data\"\nformat: html\nexecute: \n  warning: false \n  message: false\n---\n\n::: {.cell}\n\n```{.r .cell-code}\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\n\ncon_traffic <- DBI::dbConnect(\nRMariaDB::MariaDB(),\ndbname = \"traffic\",\nhost = \"traffic.st47s.com\",\nuser = Sys.getenv(\"TRAFFIC_USER\"),\npassword = Sys.getenv(\"TRAFFIC_PWD\")\n)\n```\n:::\n\n\n\n::: {.cell output.var='age_counts'}\n\n```{.sql .cell-code}\n\nSELECT \n  CASE\n    WHEN subject_age < 18 THEN 'Under 18'\n    WHEN subject_age BETWEEN 18 AND 24 THEN '18-24'\n    WHEN subject_age BETWEEN 25 AND 34 THEN '25-34'\n    WHEN subject_age BETWEEN 35 AND 49 THEN '35-49'\n    WHEN subject_age BETWEEN 50 AND 64 THEN '50-64'\n    ELSE '65+'\n  END AS age_group,\n  COUNT(*) AS num_stops\nFROM mn_saint_paul_2020_04_01\nWHERE subject_age IS NOT NULL\nGROUP BY age_group\nORDER BY num_stops DESC;\n```\n:::\n\n\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(ggplot2)\nlibrary(dplyr)\nlibrary(forcats)\n\nage_counts |>\n  mutate(age_group = \n    fct_relevel(age_group, \n      \"Under 18\", \n      \"18-24\", \n      \"25-34\", \n      \"35-49\", \n      \"50-64\", \n      \"65+\")) |>\n  ggplot(aes(x = age_group, y = num_stops)) +\n  geom_col(fill = \"dark blue\") +\n  labs(title = \"Police Traffic Stops in Saint Paul MN by Age Group\",\n       x = \"Age group\",\n       y = \"Number of stops\")\n```\n\n::: {.cell-output-display}\n![](Police_Data_files/figure-pdf/unnamed-chunk-3-1.pdf){fig-pos='H'}\n:::\n:::\n\n\n\n",
+    "supporting": [
+      "Police_Data_files/figure-pdf"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": null,
+    "postProcess": false
+  }
+}

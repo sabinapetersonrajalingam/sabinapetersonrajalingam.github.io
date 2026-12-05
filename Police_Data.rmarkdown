@@ -232,3 +232,4 @@ Cox, Wendell. “2014 State Population: Rise of South and West Continues | Newge
 library(DBI)
 dbDisconnect(con_traffic, shutdown = TRUE)
 ```
+
