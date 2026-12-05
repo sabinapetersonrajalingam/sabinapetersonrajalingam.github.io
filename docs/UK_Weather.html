@@ -184,7 +184,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#applying-hypothesis-testing-to-heathrow-data" id="toc-applying-hypothesis-testing-to-heathrow-data" class="nav-link" data-scroll-target="#applying-hypothesis-testing-to-heathrow-data">Applying Hypothesis Testing to Heathrow Data</a></li>
   <li><a href="#lerwick-station" id="toc-lerwick-station" class="nav-link" data-scroll-target="#lerwick-station">Lerwick Station</a></li>
   <li><a href="#applying-hypothesis-testing-to-lerwick-data" id="toc-applying-hypothesis-testing-to-lerwick-data" class="nav-link" data-scroll-target="#applying-hypothesis-testing-to-lerwick-data">Applying Hypothesis Testing to Lerwick Data</a></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
+  <ul class="collapse">
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -212,7 +215,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>The UK Weather data set explores climate data such as mean daily minimum and maximum temperatures, total rainfall, total sunshine hours and days of frost for each month in each year from 1930s to 2024. The Historic UK Meteorological &amp; Climate Data has been provided by the <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data">UK Met Office</a> which is the national weather service in the UK. Thank you to <a href="https://github.com/jack-davison">Jack Davison</a> who scraped the data and published it to <a href="https://rfordatascience.github.io/tidytuesday/data/2025/2025-10-21/readme.html">Tidy Tuesday</a></p>
+<p>The UK Weather data set explores climate data such as mean daily minimum and maximum temperatures, total rainfall, total sunshine hours and days of frost for each month in each year from 1930s to 2024.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -505,8 +508,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
 <p>My original research question was intended to investigate if there has been a relationship between rainfall and maximum temperature in the UK from 1930s-2024 in the month of July. Using two stations far from each other I was able to find different results. In the Heathrow Station, there was a correlation between rainfall and maximum temperature in July. Generally as the maximum temperature increased, the rainfall decreased. The observed data shows a correlation or association, not necessarily a causation. When performing hypothesis testing, we reject the null hypothesis. However, Lerwick Station was quite different. There was no strong correlation between rainfall and maximum temperature and therefore we fail to reject the null hypothesis. In other words, the observed correlation is consistent with the correlation that random shuffling produces.</p>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>The Historic UK Meteorological &amp; Climate Data has been provided by the <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data">UK Met Office</a> which is the national weather service in the UK. Thank you to <a href="https://github.com/jack-davison">Jack Davison</a> who scraped the data and published it to <a href="https://rfordatascience.github.io/tidytuesday/data/2025/2025-10-21/readme.html">Tidy Tuesday</a></p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
