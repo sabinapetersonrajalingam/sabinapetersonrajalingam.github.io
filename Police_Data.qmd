@@ -1,14 +1,19 @@
 ---
 title: "Police Data"
 format: html
+code-fold: true
 execute: 
   warning: false 
   message: false
 ---
-
+# Introduction
 The data used in this project comes from the [The Stanford Open Policing Project](https://openpolicing.stanford.edu/) which is a national repository containing information on traffice stops and the interactions bewteen police and citizens. This data repository contains 88 data tables of different cities across the nation. Each data table contains different pieces of information however most of them have information of type of stop, subject race, subject age, subject sex, and location. 
 
 Thank you to the Stanford researchers that have collected this data and to Professor Hardin for providing this data.
+
+INTRO on both topics
+
+## Investigating Age
 
 I was really interested in analyzing the age of the citizens who were pulled over or cautioned on the road. From my previous knowledge and bias, I originally expected that the age group that had the highest number of stops to be people within the ages of 18-24. I remember when I was in high school some people would brag about how fast they were driving and whether or not that was true I connected a younger age with more a reckless driving style, which would theoretically lead to more of those people being pulled over. So, using the Stanford data I decided to analyze the data by focusing on age.
 
@@ -56,15 +61,15 @@ age_counts |>
       "Under 18", "18-24", "25-34", "35-49", "50-64", "65+")) |>
   ggplot(aes(x = age_group, y = num_stops)) +
   geom_col(fill = "dark blue") +
-  labs(title = "Police Traffic Stops in Saint Paul MN by Age Group",
+  labs(title = "Police Traffic Stops in Saint Paul, MN by Age Group",
        x = "Age group",
        y = "Number of stops",
-       sustitle = "Figure 1")
+       subtitle = "Figure 1")
 ```
 
-According to the Figure 1, the age group that had the largest number of stops was the 25-34 years old group. However, groups 18-24 and 25-34 have similar number of stops in relation to the other groups. Although I was initially surprised, I can make the inference that perhaps fewer people who are 18-24 have vehicles. It would be interesting to follow that claim if we had vehicle data and data on how frequently each age group drove. 
+Figure 1 displays the number of traffic stops per age group in Saint Paul, Minnesota. According to the Figure 1, the age group that had the largest number of stops was the 25-34 years old group. However, groups 18-24 and 25-34 have similar number of stops in relation to the other groups. Although I was initially surprised, I can make the inference that perhaps fewer people who are 18-24 have vehicles. It would be interesting to follow that claim if we had vehicle data and data on how frequently each age group drove. 
 
-EXPLAIN THE NEXT IDEA AND PLOT
+I also wanted to investigate other ways that people were grouped. I thought it would be interesting to both look at the ages and the race of the subject. Using the SQL keywords I was able to group by both age and race.
 
 
 ```{sql, connection=con_traffic, output.var="race_age_counts"}
@@ -86,6 +91,8 @@ GROUP BY subject_race, age_group
 ORDER BY subject_race, num_stops DESC;
 ```
 
+Figure 2 below displays the number of stops per both subject race and age. According to the graph, black people in Saint Paul were stopped by traffic police more than any other race. The plot could provide insights into how systemic racism is built into the police system. If we had more information on the reason for the stop and the specific data such as the speed the car was traveling or if the car was in condition to be classified as legal then we could probably make more inferences about racial bias in the data. However, it is important to note that Figure 2 does display a huge disparity in the number of stops between black people and people of other races. 
+
 ```{r}
 library(ggplot2)
 library(dplyr)
@@ -100,16 +107,14 @@ race_age_counts |>
   labs(title = "Police Traffic Stops in Saint Paul based on Race and Age",
        x = "Race",
        y = "Number of stops",
-       fill = "Age group")
+       fill = "Age group", 
+       subtitle = "Figure 2")
 ```
 
 
+## Investigating Citations Issued
 
-
-
-
-
-CITATIONS ISSUED
+The second part of analysis of the data set that I thought would be interesting to look at is the total number of citations issued across the years. I wanted to know if either the number of violations had fluxuated significantly over the years or not. The specific data tables that I chose has information from years 2010 to 2018 which is not a signficiantly large period of time. However, the code below calculates the total number of citations issued in Florida (statewide) across each year. 
 
 ```{sql, connection=con_traffic} 
 SELECT 
@@ -122,6 +127,8 @@ GROUP BY SUBSTR(date, 1, 4)
 ORDER BY year;
 ```
 
+The table above shows the year and the total number of citations. The number of citations in 2011 and 2014 spiked significantly while the average the other years was around 500,000 stops. To put that in perspective that is around 1,400 citations issued per day across the state. One outlier that seems to be in correct is 2018. The table states that there was only 1 citation that year. I decided to investigate this further. I initially thought that maybe they stopped recording data very early on in the year (maybe the first day of the year) and that could be why there was only 1 citation. So, below I calculated the maximum date that the data was tracked.
+
 
 ```{sql, connection=con_traffic} 
 SELECT MAX(date) AS max_date
@@ -129,7 +136,9 @@ FROM fl_statewide_2020_04_01
 WHERE SUBSTR(date, 1, 4) = 2018;
 ```
 
+The data table containing only 1 data point above shows that the maximum date was in fact the last day of the year, December 31st 2018. Therefore, my initial hypothesis was incorrect. I am still unsure why the data says only 1 total citation was issued during 2018.
 
+Nevertheless, I thought I would compare the citations issued in 2014 across the nation. I chose to select 3 different states that geographically make up the West Coast, East Coast and middle of the country.
 
 ```{sql, connection=con_traffic, output.var="state_citations"} 
 SELECT 'FL' AS location, COUNT(*) AS citations_2014
@@ -150,22 +159,74 @@ SELECT 'TX' AS location, COUNT(*) AS citations_2014
 FROM tx_statewide_2020_04_01
 WHERE SUBSTR(date, 1, 4) = '2014'
   AND citation_issued = 1
-
 ```
 
+
+After unioning all 3 data sets I graphed Figure 3 below. According to Figure 3 the state that had the largest number of citations in 2014 is Texas. I imagine that the number of citations is higher because the Texas population is higher than both the Florida population and Washington population. Therefore, if there is a greater number of people in the state, you could infer that a larger number of citations written makes sense. 
 
 ```{r}
 library(ggplot2)
 library(dplyr)
 
 state_citations |>
-  ggplot(aes(x = location, y = citations_2014), color = location) +
+  ggplot(aes(x = location, y = citations_2014, fill = location)) +
   geom_col(fill = "darkblue") +
   labs(title = "Number of Citations Issued in Each State",
        x = "State",
-       y = "Number of citations")
+       y = "Number of Citations", 
+       subtitle = "Figure 3")
 ```
 
+I pulled the state populations in 2014 from [NewGeography](https://www.newgeography.com/content/004818-2014-state-population-rise-south-and-west-continues) that contained information from the census.
+
+Using this information I calculated the citations per capita and was able to plot that in Figure 4 below.
+
+```{sql, connection=con_traffic, output.var="state_per_capita"} 
+SELECT 'FL' AS location, COUNT(*) / 19,893,297 AS citations_per_capita
+FROM fl_statewide_2020_04_01
+WHERE SUBSTR(date, 1, 4) = '2014'
+  AND citation_issued = 1
+
+UNION ALL
+
+SELECT 'WA' AS location, COUNT(*) / 7,061,530 AS citations_per_capita
+FROM wa_statewide_2020_04_01
+WHERE SUBSTR(date, 1, 4) = '2014'
+  AND citation_issued = 1
+
+UNION ALL
+
+SELECT 'TX' AS location, COUNT(*) / 26,956,958 AS citations_2014
+FROM tx_statewide_2020_04_01
+WHERE SUBSTR(date, 1, 4) = '2014'
+  AND citation_issued = 1
+```
+
+Figure 4 explores the citations per capita per each state in 2014. The graph shows that Texas has the greater number of citations issued per capita and it is significantly larger than both Florida and Washington. The outcome of the data makes me wonder what might cause this disparity. Maybe there is a greater push for policing in Texas or perhaps there are in general more police officers patrolling traffic. Perhaphs because Texas is greater geographically, there are more police officers and therefore more people give out citations.
+
+```{r}
+library(ggplot2)
+library(dplyr)
+
+state_per_capita |>
+  ggplot(aes(x = location, y = citations_per_capita, fill = location)) +
+  geom_col() +
+  labs(title = "Number of Citations Issued Per Capita in Each State",
+       x = "State",
+       y = "Number of Citations per Capita", 
+       subtitle = "Figure 4")
+```
+
+
+## Conclusion
+
+Using SQL code, I was able to investigate about both the specific characterstics of the subject who is stopped, and the general trend of citations across the nation and across time. The insights that I have gathered about this information reinforce claims that I originally had. I had assumed that younger drivers were pulled over more and the data had supported that trend although the general age was higher than I initially thought. Additionally, the information on the number of stops for each race category revealed that one race was more frequently stopped than the other races. Given the history and ongoing systemic racism in our country and in our policing system, this plot gives us insight into 
+
+
+## References 
+Cox, Wendell. “2014 State Population: Rise of South and West Continues | Newgeography.Com.” Newgeography.Com, https://www.newgeography.com/content/004818-2014-state-population-rise-south-and-west-continues. Accessed 4 Dec. 2026.
+
+“The Stanford Open Policing Project.” Openpolicing.Stanford.Edu, 2023, https://openpolicing.stanford.edu/. Accessed 4 Dec. 2026.
 
 ```{r}
 library(DBI)

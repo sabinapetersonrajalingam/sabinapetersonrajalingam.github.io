@@ -173,8 +173,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <ul class="collapse">
+  <li><a href="#investigating-age" id="toc-investigating-age" class="nav-link" data-scroll-target="#investigating-age">Investigating Age</a></li>
+  <li><a href="#investigating-citations-issued" id="toc-investigating-citations-issued" class="nav-link" data-scroll-target="#investigating-citations-issued">Investigating Citations Issued</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -198,9 +210,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This data comes from the <a href="https://openpolicing.stanford.edu/">The Stanford Open Policing Project</a> which is a national repository containing information on interactions bewteen police and citizens. This data repository contains 88 data tables of different cities across the nation. Each data table contains different pieces of information however most of them have information of type of stop, subject race, subject age, subject sex, and location.</p>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>The data used in this project comes from the <a href="https://openpolicing.stanford.edu/">The Stanford Open Policing Project</a> which is a national repository containing information on traffice stops and the interactions bewteen police and citizens. This data repository contains 88 data tables of different cities across the nation. Each data table contains different pieces of information however most of them have information of type of stop, subject race, subject age, subject sex, and location.</p>
 <p>Thank you to the Stanford researchers that have collected this data and to Professor Hardin for providing this data.</p>
-<p>CITATION EXPLAINATION OF UNDERSTANDING GROUPING OF AGE</p>
+<p>INTRO on both topics</p>
+<section id="investigating-age" class="level2">
+<h2 class="anchored" data-anchor-id="investigating-age">Investigating Age</h2>
+<p>I was really interested in analyzing the age of the citizens who were pulled over or cautioned on the road. From my previous knowledge and bias, I originally expected that the age group that had the highest number of stops to be people within the ages of 18-24. I remember when I was in high school some people would brag about how fast they were driving and whether or not that was true I connected a younger age with more a reckless driving style, which would theoretically lead to more of those people being pulled over. So, using the Stanford data I decided to analyze the data by focusing on age.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">MARIADB_TLS_DISABLE_PEER_VERIFICATION =</span> <span class="dv">1</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -212,11 +229,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">password =</span> <span class="fu">Sys.getenv</span>(<span class="st">"TRAFFIC_PWD"</span>)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>The code below analyzes the data set from Saint Paul, Minnesota. I split the age into 5 different subgroups from minors to 65+ using an range of around 10 years in each group.</p>
 <div class="cell" data-output.var="age_counts">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">CASE</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">WHEN</span> subject_age <span class="op">&lt;</span> <span class="dv">18</span> <span class="cf">THEN</span> <span class="st">'Under 18'</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">WHEN</span> subject_age <span class="kw">BETWEEN</span> <span class="dv">18</span> <span class="kw">AND</span> <span class="dv">24</span> <span class="cf">THEN</span> <span class="st">'18-24'</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">WHEN</span> subject_age <span class="kw">BETWEEN</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dv">24</span> <span class="cf">THEN</span> <span class="st">'18-24'</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">WHEN</span> subject_age <span class="kw">BETWEEN</span> <span class="dv">25</span> <span class="kw">AND</span> <span class="dv">34</span> <span class="cf">THEN</span> <span class="st">'25-34'</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">WHEN</span> subject_age <span class="kw">BETWEEN</span> <span class="dv">35</span> <span class="kw">AND</span> <span class="dv">49</span> <span class="cf">THEN</span> <span class="st">'35-49'</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">WHEN</span> subject_age <span class="kw">BETWEEN</span> <span class="dv">50</span> <span class="kw">AND</span> <span class="dv">64</span> <span class="cf">THEN</span> <span class="st">'50-64'</span></span>
@@ -239,9 +257,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Under 18"</span>, <span class="st">"18-24"</span>, <span class="st">"25-34"</span>, <span class="st">"35-49"</span>, <span class="st">"50-64"</span>, <span class="st">"65+"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> age_group, <span class="at">y =</span> num_stops)) <span class="sc">+</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"dark blue"</span>) <span class="sc">+</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Police Traffic Stops in Saint Paul MN by Age Group"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Police Traffic Stops in Saint Paul, MN by Age Group"</span>,</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Age group"</span>,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of stops"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of stops"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Figure 1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -250,6 +269,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>Figure 1 displays the number of traffic stops per age group in Saint Paul, Minnesota. According to the Figure 1, the age group that had the largest number of stops was the 25-34 years old group. However, groups 18-24 and 25-34 have similar number of stops in relation to the other groups. Although I was initially surprised, I can make the inference that perhaps fewer people who are 18-24 have vehicles. It would be interesting to follow that claim if we had vehicle data and data on how frequently each age group drove.</p>
+<p>I also wanted to investigate other ways that people were grouped. I thought it would be interesting to both look at the ages and the race of the subject. Using the SQL keywords I was able to group by both age and race.</p>
 <div class="cell" data-output.var="race_age_counts">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  subject_race,</span>
@@ -268,6 +289,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, age_group</span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> subject_race, num_stops <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Figure 2 below displays the number of stops per both subject race and age. According to the graph, black people in Saint Paul were stopped by traffic police more than any other race. The plot could provide insights into how systemic racism is built into the police system. If we had more information on the reason for the stop and the specific data such as the speed the car was traveling or if the car was in condition to be classified as legal then we could probably make more inferences about racial bias in the data. However, it is important to note that Figure 2 does display a huge disparity in the number of stops between black people and people of other races.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -282,7 +304,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Police Traffic Stops in Saint Paul based on Race and Age"</span>,</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Race"</span>,</span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of stops"</span>,</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="st">"Age group"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="st">"Age group"</span>, </span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Figure 2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -291,7 +314,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>CITATIONS ISSUED</p>
+</section>
+<section id="investigating-citations-issued" class="level2">
+<h2 class="anchored" data-anchor-id="investigating-citations-issued">Investigating Citations Issued</h2>
+<p>The second part of analysis of the data set that I thought would be interesting to look at is the total number of citations issued across the years. I wanted to know if either the number of violations had fluxuated significantly over the years or not. The specific data tables that I chose has information from years 2010 to 2018 which is not a signficiantly large period of time. However, the code below calculates the total number of citations issued in Florida (statewide) across each year.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">SUBSTR</span>(<span class="dt">date</span>, <span class="dv">1</span>, <span class="dv">4</span>) <span class="kw">AS</span> <span class="dt">year</span>, </span>
@@ -347,6 +373,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
+<p>The table above shows the year and the total number of citations. The number of citations in 2011 and 2014 spiked significantly while the average the other years was around 500,000 stops. To put that in perspective that is around 1,400 citations issued per day across the state. One outlier that seems to be in correct is 2018. The table states that there was only 1 citation that year. I decided to investigate this further. I initially thought that maybe they stopped recording data very early on in the year (maybe the first day of the year) and that could be why there was only 1 citation. So, below I calculated the maximum date that the data was tracked.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">MAX</span>(<span class="dt">date</span>) <span class="kw">AS</span> max_date</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> fl_statewide_2020_04_01</span>
@@ -367,6 +394,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
+<p>The data table containing only 1 data point above shows that the maximum date was in fact the last day of the year, December 31st 2018. Therefore, my initial hypothesis was incorrect. I am still unsure why the data says only 1 total citation was issued during 2018.</p>
+<p>Nevertheless, I thought I would compare the citations issued in 2014 across the nation. I chose to select 3 different states that geographically make up the West Coast, East Coast and middle of the country.</p>
 <div class="cell" data-output.var="state_citations">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'FL'</span> <span class="kw">AS</span> location, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> citations_2014</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> fl_statewide_2020_04_01</span>
@@ -387,6 +416,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="fu">SUBSTR</span>(<span class="dt">date</span>, <span class="dv">1</span>, <span class="dv">4</span>) <span class="op">=</span> <span class="st">'2014'</span></span>
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> citation_issued <span class="op">=</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>After unioning all 3 data sets I graphed Figure 3 below. According to Figure 3 the state that had the largest number of citations in 2014 is Texas. I imagine that the number of citations is higher because the Texas population is higher than both the Florida population and Washington population. Therefore, if there is a greater number of people in the state, you could infer that a larger number of citations written makes sense.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -396,7 +426,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"darkblue"</span>) <span class="sc">+</span></span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Number of Citations Issued in Each State"</span>,</span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"State"</span>,</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of citations"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of Citations"</span>, </span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Figure 3"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -405,12 +436,65 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>I pulled the state populations in 2014 from <a href="https://www.newgeography.com/content/004818-2014-state-population-rise-south-and-west-continues">NewGeography</a> that contained information from the census.</p>
+<p>Using this information I calculated the citations per capita and was able to plot that in Figure 4 below.</p>
+<div class="cell" data-output.var="state_per_capita">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'FL'</span> <span class="kw">AS</span> location, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="dv">19</span>,<span class="dv">893</span>,<span class="dv">297</span> <span class="kw">AS</span> citations_per_capita</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> fl_statewide_2020_04_01</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="fu">SUBSTR</span>(<span class="dt">date</span>, <span class="dv">1</span>, <span class="dv">4</span>) <span class="op">=</span> <span class="st">'2014'</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> citation_issued <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'WA'</span> <span class="kw">AS</span> location, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="dv">7</span>,<span class="dv">061</span>,<span class="dv">530</span> <span class="kw">AS</span> citations_per_capita</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> wa_statewide_2020_04_01</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="fu">SUBSTR</span>(<span class="dt">date</span>, <span class="dv">1</span>, <span class="dv">4</span>) <span class="op">=</span> <span class="st">'2014'</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> citation_issued <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'TX'</span> <span class="kw">AS</span> location, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="dv">26</span>,<span class="dv">956</span>,<span class="dv">958</span> <span class="kw">AS</span> citations_2014</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> tx_statewide_2020_04_01</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="fu">SUBSTR</span>(<span class="dt">date</span>, <span class="dv">1</span>, <span class="dv">4</span>) <span class="op">=</span> <span class="st">'2014'</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> citation_issued <span class="op">=</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Figure 4 explores the citations per capita per each state in 2014. The graph shows that Texas has the greater number of citations issued per capita and it is significantly larger than both Florida and Washington. The outcome of the data makes me wonder what might cause this disparity. Maybe there is a greater push for policing in Texas or perhaps there are in general more police officers patrolling traffic. Perhaphs because Texas is greater geographically, there are more police officers and therefore more people give out citations.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DBI)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>state_per_capita <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> location, <span class="at">y =</span> citations_per_capita), <span class="at">color =</span> location) <span class="sc">+</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Number of Citations Issued Per Capita in Each State"</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"State"</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of Citations per Capita"</span>, </span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Figure 4"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Police_Data_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Using SQL code, I was able to investigate about both the specific characterstics of the subject who is stopped, and the general trend of citations across the nation and across time. The insights that I have gathered about this information reinforce claims that I originally had. I had assumed that younger drivers were pulled over more and the data had supported that trend although the general age was higher than I initially thought. Additionally, the information on the number of stops for each race category revealed that one race was more frequently stopped than the other races. Given the history and ongoing systemic racism in our country and in our policing system, this plot gives us insight into</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Cox, Wendell. “2014 State Population: Rise of South and West Continues | Newgeography.Com.” Newgeography.Com, https://www.newgeography.com/content/004818-2014-state-population-rise-south-and-west-continues. Accessed 4 Dec.&nbsp;2026.</p>
+<p>“The Stanford Open Policing Project.” Openpolicing.Stanford.Edu, 2023, https://openpolicing.stanford.edu/. Accessed 4 Dec.&nbsp;2026.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DBI)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
