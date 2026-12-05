@@ -170,7 +170,7 @@ library(dplyr)
 
 state_citations |>
   ggplot(aes(x = location, y = citations_2014, fill = location)) +
-  geom_col(fill = "darkblue") +
+  geom_col() +
   labs(title = "Number of Citations Issued in Each State",
        x = "State",
        y = "Number of Citations", 
