@@ -1,5 +1,5 @@
 ---
-title: "Police Data"
+title: "Stanford Policing Project"
 format: html
 code-fold: true
 execute: 
