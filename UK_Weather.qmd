@@ -244,7 +244,8 @@ The Historic UK Meteorological & Climate Data has been provided by the [UK Met O
 # Shiny App
 
 
-```{r #| context: server}
+```{r}
+ #| context: server
 library(shiny)
 
 ui <- fluidPage(
@@ -265,23 +266,22 @@ ui <- fluidPage(
       )
     ),
     mainPanel(
-      h3(textOutput("converted"))
+      h3(textOutput("conversion"))
     )
   ) 
 )
 server <- function(input, output, session) {
-  output$result <- renderText({
-    req(input$temp)
+  output$conversion <- renderText({
+    isTruthy(input$temp) # checks the input is the temp value 
     if (input$direction == "C_to_F") {
       converted <- input$temp * (9 / 5) + 32
-      sprintf("%.1f °C = %.1f °F", input$temp, converted)
+      glue::glue("{input$temp} °C = {converted} °F")
     } else {
       converted <- (input$temp - 32) * (5 / 9)
-      sprintf("%.1f °F = %.1f °C", input$temp, converted)
+      sglue::glue("{input$temp} °F = {converted} °C")
     }
   })
 }
-
 shinyApp(ui = ui, server = server)
 
 ```
