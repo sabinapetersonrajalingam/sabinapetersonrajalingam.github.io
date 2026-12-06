@@ -234,6 +234,54 @@ According to statistics, if the p value is greater than a value of 0.05, then th
 My original research question was intended to investigate if there has been a relationship between rainfall and maximum temperature in the UK from 1930s-2024 in the month of July. Using two stations far from each other I was able to find different results. In the Heathrow Station, there was a correlation between rainfall and maximum temperature in July. Generally as the maximum temperature increased, the rainfall decreased. The observed data shows a correlation or association, not necessarily a causation. When performing hypothesis testing, we reject the null hypothesis. However, Lerwick Station was quite different. There was no strong correlation between rainfall and maximum temperature and therefore we fail to reject the null hypothesis. In other words, the observed correlation is consistent with the correlation that random shuffling produces.
 
 
+
 ## References
 
 The Historic UK Meteorological & Climate Data has been provided by the [UK Met Office](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data) which is the national weather service in the UK. Thank you to [Jack Davison](https://github.com/jack-davison) who scraped the data and published it to [Tidy Tuesday](https://rfordatascience.github.io/tidytuesday/data/2025/2025-10-21/readme.html)
+
+
+
+# Shiny App
+
+
+```{r #| context: server}
+library(shiny)
+
+ui <- fluidPage(
+  titlePanel("Temperature Conversion"),
+  sidebarLayout(
+    sidebarPanel(
+      radioButtons(
+        inputId = "direction",
+        label = "Choose conversion:",
+        choices = c("Celsius to Fahrenheit" = "C_to_F",
+                    "Fahrenheit to Celsius" = "F_to_C")
+      ),
+    numericInput(
+        inputId = "temp",
+        label = "Temperature:",
+        value = 0,
+        step = 0.5
+      )
+    ),
+    mainPanel(
+      h3(textOutput("converted"))
+    )
+  ) 
+)
+server <- function(input, output, session) {
+  output$result <- renderText({
+    req(input$temp)
+    if (input$direction == "C_to_F") {
+      converted <- input$temp * (9 / 5) + 32
+      sprintf("%.1f °C = %.1f °F", input$temp, converted)
+    } else {
+      converted <- (input$temp - 32) * (5 / 9)
+      sprintf("%.1f °F = %.1f °C", input$temp, converted)
+    }
+  })
+}
+
+shinyApp(ui = ui, server = server)
+
+```

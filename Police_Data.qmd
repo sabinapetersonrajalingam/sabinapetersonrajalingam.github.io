@@ -27,6 +27,7 @@ host = "traffic.st47s.com",
 user = Sys.getenv("TRAFFIC_USER"),
 password = Sys.getenv("TRAFFIC_PWD")
 )
+# making the connection from the dataset to R
 ```
 
 
@@ -50,6 +51,7 @@ ORDER BY num_stops DESC;
 ```
 
 ```{r}
+#| fig-alt: "Column plot of the number of police traffic stops in Saint Paul, MN by age group"
 library(ggplot2)
 library(dplyr)
 library(forcats)
@@ -93,6 +95,7 @@ ORDER BY subject_race, num_stops DESC;
 Figure 2 below displays the number of stops per both subject race and age. According to the graph, black people in Saint Paul were stopped by traffic police more than any other race. The plot could provide insights into how systemic racism is built into the police system. If we had more information on the reason for the stop and the specific data such as the speed the car was traveling or if the car was in condition to be classified as legal then we could probably make more inferences about racial bias in the data. However, it is important to note that Figure 2 does display a huge disparity in the number of stops between black people and people of other races. 
 
 ```{r}
+#| fig-alt: "Column plot of the number of police traffic stop in Saint Paul, MN by both race and age group"
 library(ggplot2)
 library(dplyr)
 library(forcats)
@@ -229,5 +232,5 @@ Cox, Wendell. “2014 State Population: Rise of South and West Continues | Newge
 
 ```{r}
 library(DBI)
-dbDisconnect(con_traffic, shutdown = TRUE)
+dbDisconnect(con_traffic, shutdown = TRUE) # ending the connection to the database 
 ```
