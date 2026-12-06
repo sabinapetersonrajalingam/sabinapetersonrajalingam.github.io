@@ -250,38 +250,43 @@ library(shiny)
 
 ui <- fluidPage(
   titlePanel("Temperature Conversion"),
-  sidebarLayout(
+  sidebarLayout( 
     sidebarPanel(
-      radioButtons(
+      radioButtons( # specifying options for conversion
         inputId = "direction",
         label = "Choose conversion:",
-        choices = c("Celsius to Fahrenheit" = "C_to_F",
-                    "Fahrenheit to Celsius" = "F_to_C")
+        choices = c("Celsius to Fahrenheit" = "C_to_F","Fahrenheit to Celsius" = "F_to_C")
       ),
-    numericInput(
-        inputId = "temp",
-        label = "Temperature:",
-        value = 0,
-        step = 0.5
+
+    numericInput( # the user interaction 
+      inputId = "temp",
+      label = "Temperature:",
+      value = 0,
+      step = 0.5
       )
     ),
-    mainPanel(
-      h3(textOutput("conversion"))
+
+    mainPanel( # takes the conversion output from below and prints it
+      textOutput("conversion")
     )
   ) 
 )
 server <- function(input, output, session) {
   output$conversion <- renderText({
+
     isTruthy(input$temp) # checks the input is the temp value 
+
     if (input$direction == "C_to_F") {
-      converted <- input$temp * (9 / 5) + 32
-      glue::glue("{input$temp} °C = {converted} °F")
-    } else {
+      converted <- (input$temp * (9 / 5) + 32)
+      glue::glue("{input$temp} °C = {round(converted, 1)} °F") # rounding so there is only 1 decimal place
+    } 
+    
+    else {
       converted <- (input$temp - 32) * (5 / 9)
-      sglue::glue("{input$temp} °F = {converted} °C")
+      glue::glue("{input$temp} °F = {round(converted, 1)} °C")
     }
+
   })
 }
-shinyApp(ui = ui, server = server)
-
+shinyApp(ui = ui, server = server) # Here is where we call the function that does the work (ui = ui and server = server are the arguments being passed into the shinyApp which launches the app)
 ```
