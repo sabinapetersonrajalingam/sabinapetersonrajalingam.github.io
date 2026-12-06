@@ -1,26 +1,33 @@
 ---
 title: "Breed Rankings"
 format: html
+code-fold: true
 execute: 
   warning: false 
   message: false
 ---
 
+# Introduction
+
 The Breed Rank data from the American Kennel Club gives information about different types of breed ranks. The specific dataset called breed_rank_all gives information about the popularity of 195 different types of dog breeds recorded from the years 2013 to 2020. 
+
+In this investigation of dog breed I have decided to learn more about how the rankings for each dog breed changed from 2013 to 2020.
 
 
 ```{r}
 library(tidyverse)
 library(ggplot2)
 
-breed_rank_all <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2022/2022-02-01/breed_rank.csv')
+breed_rank_all <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2022/2022-02-01/breed_rank.csv') # connecting the TidyTuesday data to a data table in R
 ```
 
 
 ```{r}
+#| fig-alt: "Scatterplot of Dog Breed Ranks from 2013 and 2020 where we see the rankings across those two years hasn't changed by much"
+
 ggplot(breed_rank_all, aes(x = `2013 Rank`, y = `2020 Rank`)) + 
     geom_point() +
-    geom_abline(slope = 1, intercept = 0, color = "red") +
+    geom_abline(slope = 1, intercept = 0, color = "red") + # line with slope = 1
     labs(title = "Dog Breed Rankings 2013 vs 2020", subtitle = "Figure 1")
 
 ```
