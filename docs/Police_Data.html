@@ -214,7 +214,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Introduction</h1>
 <p>The data used in this project comes from the <a href="https://openpolicing.stanford.edu/">The Stanford Open Policing Project</a> which is a national repository containing information on traffice stops and the interactions bewteen police and citizens. This data repository contains 88 data tables of different cities across the nation. Each data table contains different pieces of information however most of them have information of type of stop, subject race, subject age, subject sex, and location.</p>
 <p>Thank you to the Stanford researchers that have collected this data and to Professor Hardin for providing this data.</p>
-<p>INTRO on both topics</p>
 <section id="investigating-age" class="level2">
 <h2 class="anchored" data-anchor-id="investigating-age">Investigating Age</h2>
 <p>I was really interested in analyzing the age of the citizens who were pulled over or cautioned on the road. From my previous knowledge and bias, I originally expected that the age group that had the highest number of stops to be people within the ages of 18-24. I remember when I was in high school some people would brag about how fast they were driving and whether or not that was true I connected a younger age with more a reckless driving style, which would theoretically lead to more of those people being pulled over. So, using the Stanford data I decided to analyze the data by focusing on age.</p>
@@ -229,7 +228,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">host =</span> <span class="st">"traffic.st47s.com"</span>,</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">user =</span> <span class="fu">Sys.getenv</span>(<span class="st">"TRAFFIC_USER"</span>),</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">password =</span> <span class="fu">Sys.getenv</span>(<span class="st">"TRAFFIC_PWD"</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># making the connection from the dataset to R</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The code below analyzes the data set from Saint Paul, Minnesota. I split the age into 5 different subgroups from minors to 65+ using an range of around 10 years in each group.</p>
@@ -273,7 +273,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Police_Data_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Police_Data_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Column plot of the number of police traffic stops in Saint Paul, MN by age group" width="672"></p>
 </figure>
 </div>
 </div>
@@ -324,7 +324,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Police_Data_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Police_Data_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Column plot of the number of police traffic stop in Saint Paul, MN by both race and age group" width="672"></p>
 </figure>
 </div>
 </div>
@@ -524,7 +524,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DBI)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>) <span class="co"># ending the connection to the database </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 
