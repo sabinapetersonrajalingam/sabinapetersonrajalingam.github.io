@@ -1,0 +1,31 @@
+---
+title: "Presentation"
+author: "Sabina Peterson Rajalingam"
+subtitle: ""
+format:
+  revealjs:
+    scrollable: true
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Dataset
+
+
+## Introduction 
+
+
+
+## Heathrow 
+
+![Heathrow](heathrow.jpg)
+
+
+
+
+
