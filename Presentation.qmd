@@ -6,6 +6,7 @@ format:
   revealjs:
     incremental: true   
     scrollable: true
+    auto-stretch: false
     slide-number: true
     show-slide-number: all
     embed-resources: true
@@ -19,17 +20,13 @@ execute:
 ## Dataset
 
 ```{r}
+#| echo: false
 library(tidyverse)
 library(ggplot2)
 
 uk_weather <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-21/historic_station_met.csv')
 ```
 
-- The Historic UK Meteorological & Climate Data from [UK Met Office](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data) 
-- [Jack Davison](https://github.com/jack-davison) scraped data into [Tidy Tuesday](https://rfordatascience.github.io/tidytuesday/data/2025/2025-10-21/readme.html)
-
-
-## Introduction 
 - Dramatic change in weather in July 
 - Climate Change
  
@@ -40,10 +37,17 @@ uk_weather <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience
 :::
 ::::
 
+## Introduction
 
-## Heathrow 
+![](images/map.jpg){height=600px}
+
+
+## Heathrow Station
+
+- Visualizing original dataset
 
 ```{r}
+#| echo: false
 heathrow_july <- uk_weather |>
   filter(station == "heathrow", month == 7) |>
   select(station, month, year, tmax, rain) 
@@ -53,23 +57,69 @@ ggplot(heathrow_july, aes(x = tmax, y = rain))+
   labs(
     title = "Heathrow Rainfall vs Max Temperature in July 1948-2024",
     x = "Maximum Temperature (°C)", 
-    y = "Rainfall (mm)", 
-    caption = "Figure 1"
+    y = "Rainfall (mm)"
     ) +
   theme(plot.caption = element_text(hjust = 0)) 
 ```
 
-![](images/heathrow.png)
-
-
-
-## Correlation
-
 ```{r}
+#| echo: false
 correlation_heathrow <- heathrow_july |>
   summarize(r = cor(tmax, rain)) |>
   pull(r)
-cat("The calculated correlation between rainfall and maximum temperature at Heathrow station is: ", correlation_heathrow)
+cat("The calculated correlation: ", correlation_heathrow)
 ```
 
+
 ## Hypothesis Testing
+- Null Hypothesis: rain and max temp happen by random chance
+
+```{r}
+#| echo: false
+shuffle_points <- function(num, dataframe) {
+  dataframe |>
+    mutate(shuffle_temp = sample(tmax))
+}
+
+shuffle_correlation <- function(num, dataframe){
+  dataframe |>
+    mutate(shuffle_tmax = sample(tmax))|>
+    summarize(correlation = cor(shuffle_tmax, rain))
+}
+```
+
+```{r}
+#| echo: false
+set.seed(47)
+shuffled_heathrow <- map(1:1000, shuffle_correlation, dataframe = heathrow_july)|>
+list_rbind()   
+
+shuffled_heathrow |>
+  ggplot(aes(x = correlation)) +
+  geom_histogram(binwidth = 0.02) +
+  geom_vline(xintercept = correlation_heathrow, color = "red", linewidth = 1)+
+  annotate(
+    "text",
+    x = correlation_heathrow,
+    y = Inf,
+    label = paste("observed r =", round(correlation_heathrow, 3)),
+    color = "red",
+    hjust = -0.05,
+    vjust = 1.5
+  ) +
+  labs(
+    title = "Correlation of Shuffled Temperature vs Rainfall at Heathrow", 
+    x = "Temperature and Rainfall Correlation",
+    y = "Number of Shuffles"
+  ) +
+  theme(plot.caption = element_text(hjust = 0)) 
+```
+
+
+## Lerwick Station
+
+
+## References 
+
+- The Historic UK Meteorological & Climate Data from [UK Met Office](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data) 
+- [Jack Davison](https://github.com/jack-davison) scraped data into [Tidy Tuesday](https://rfordatascience.github.io/tidytuesday/data/2025/2025-10-21/readme.html)

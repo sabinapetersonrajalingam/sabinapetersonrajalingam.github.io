@@ -38,7 +38,7 @@ heathrow_july <- uk_weather |>
   filter(station == "heathrow", month == 7) |>
   select(station, month, year, tmax, rain) 
 
-ggplot(heathrow_july, aes(x = tmax, y = rain))+
+graph1 <- ggplot(heathrow_july, aes(x = tmax, y = rain))+
   geom_point() +
   labs(
     title = "Heathrow Rainfall vs Max Temperature in July 1948-2024",
@@ -47,6 +47,8 @@ ggplot(heathrow_july, aes(x = tmax, y = rain))+
     caption = "Figure 1"
     ) +
   theme(plot.caption = element_text(hjust = 0)) 
+
+ggsave("heathrow.png", plot = graph1)
 ```
 
 Figure 1 illustrates the relationship between maximum temperature in July and rainfall at the Heathrow Station. The general trend shows larger temperatures are associated with less rainfall, however, we cannot determination that there is a causal relationship between the two vairables.
@@ -88,7 +90,7 @@ The second function, shuffle_correlation(), takes in a data frame, randomly shuf
 set.seed(47)
 shuffle_plot_heathrow <- shuffle_points(1, heathrow_july)
 
-ggplot(shuffle_plot_heathrow, aes(x = shuffle_temp, y = rain)) +
+graph2 <- ggplot(shuffle_plot_heathrow, aes(x = shuffle_temp, y = rain)) +
   geom_point() +
   labs(
     title = "Heathrow Rainfall vs. Shuffled Max Temperature",
@@ -98,6 +100,7 @@ ggplot(shuffle_plot_heathrow, aes(x = shuffle_temp, y = rain)) +
   ) +
   theme(plot.caption = element_text(hjust = 0)) 
 
+ggsave("heathrow_shuffle.png", plot = graph2)
 ```
 
 Figure 2 represents the shuffled maximum temperatures vs the rainfall when the temperatures are shuffled once. In simple terms, the assigned maximum temperatures have been shuffled randomly. In the graph above we can see that the shuffled temperatures don't have a similar negative correlation as the original graph. To understand more we need to map the shuffle function multiple times. By mapping we are iterating the shuffling correlation function a thousand times which will give us lots of data points.

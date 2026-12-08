@@ -207,28 +207,28 @@
     "href": "Presentation.html#introduction",
     "title": "Investigating UK Weather",
     "section": "Introduction",
-    "text": "Introduction\n\nDramatic change in weather in July\nClimate Change\n\n\n\n\n\nResearch Question\n\n\nIs there a correlation between maximum temperature and total rainfall in July?"
+    "text": "Introduction"
   },
   {
     "objectID": "Presentation.html#dataset",
     "href": "Presentation.html#dataset",
     "title": "Investigating UK Weather",
     "section": "Dataset",
-    "text": "Dataset\n\n\nCode\nlibrary(tidyverse)\nlibrary(ggplot2)\n\nuk_weather &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-21/historic_station_met.csv')\n\n\n\nThe Historic UK Meteorological & Climate Data from UK Met Office\nJack Davison scraped data into Tidy Tuesday"
+    "text": "Dataset\n\nDramatic change in weather in July\nClimate Change\n\n\n\n\n\nResearch Question\n\n\nIs there a correlation between maximum temperature and total rainfall in July?"
   },
   {
     "objectID": "Presentation.html#heathrow",
     "href": "Presentation.html#heathrow",
     "title": "Investigating UK Weather",
     "section": "Heathrow",
-    "text": "Heathrow\n\n\nCode\nheathrow_july &lt;- uk_weather |&gt;\n  filter(station == \"heathrow\", month == 7) |&gt;\n  select(station, month, year, tmax, rain) \n\nggplot(heathrow_july, aes(x = tmax, y = rain))+\n  geom_point() +\n  labs(\n    title = \"Heathrow Rainfall vs Max Temperature in July 1948-2024\",\n    x = \"Maximum Temperature (°C)\", \n    y = \"Rainfall (mm)\", \n    caption = \"Figure 1\"\n    ) +\n  theme(plot.caption = element_text(hjust = 0))"
+    "text": "Heathrow\n\n\nCode\nheathrow_july &lt;- uk_weather |&gt;\n  filter(station == \"heathrow\", month == 7) |&gt;\n  select(station, month, year, tmax, rain) \n\nggplot(heathrow_july, aes(x = tmax, y = rain))+\n  geom_point() +\n  labs(\n    title = \"Heathrow Rainfall vs Max Temperature in July 1948-2024\",\n    x = \"Maximum Temperature (°C)\", \n    y = \"Rainfall (mm)\"\n    ) +\n  theme(plot.caption = element_text(hjust = 0))"
   },
   {
     "objectID": "Presentation.html#correlation",
     "href": "Presentation.html#correlation",
     "title": "Investigating UK Weather",
     "section": "Correlation",
-    "text": "Correlation\n\n\nCode\ncorrelation_heathrow &lt;- heathrow_july |&gt;\n  summarize(r = cor(tmax, rain)) |&gt;\n  pull(r)\ncat(\"The calculated correlation between rainfall and maximum temperature at Heathrow station is: \", correlation_heathrow)\n\n\nThe calculated correlation between rainfall and maximum temperature at Heathrow station is:  -0.482847"
+    "text": "Correlation\n\n\nCode\ncorrelation_heathrow &lt;- heathrow_july |&gt;\n  summarize(r = cor(tmax, rain)) |&gt;\n  pull(r)\ncat(\"The calculated correlation between rainfall and maximum temperature at Heathrow\\n station is: \", correlation_heathrow)\n\n\nThe calculated correlation between rainfall and maximum temperature at Heathrow\n station is:  -0.482847"
   },
   {
     "objectID": "Presentation.html#interactive-map",
@@ -242,7 +242,7 @@
     "href": "Presentation.html#hypothesis-testing",
     "title": "Investigating UK Weather",
     "section": "Hypothesis Testing",
-    "text": "Hypothesis Testing"
+    "text": "Hypothesis Testing\n\nNull Hypothesis: rain and max temp happen by random chance"
   },
   {
     "objectID": "Presentation.html#meteorological-stations",
@@ -250,5 +250,33 @@
     "title": "Investigating UK Weather",
     "section": "Meteorological Stations",
     "text": "Meteorological Stations"
+  },
+  {
+    "objectID": "Presentation.html#iterations",
+    "href": "Presentation.html#iterations",
+    "title": "Investigating UK Weather",
+    "section": "Iterations",
+    "text": "Iterations\n\n\nCode\nset.seed(47)\nshuffled_heathrow &lt;- map(1:1000, shuffle_correlation, dataframe = heathrow_july)|&gt;\nlist_rbind()   \n\nshuffled_heathrow |&gt;\n  ggplot(aes(x = correlation)) +\n  geom_histogram(binwidth = 0.02) +\n  geom_vline(xintercept = correlation_heathrow, color = \"red\", linewidth = 1)+\n  annotate(\n    \"text\",\n    x = correlation_heathrow,\n    y = Inf,\n    label = paste(\"observed r =\", round(correlation_heathrow, 3)),\n    color = \"red\",\n    hjust = -0.05,\n    vjust = 1.5\n  ) +\n  labs(\n    title = \"Correlation of Shuffled Temperature vs Rainfall at Heathrow\", \n    x = \"Temperature and Rainfall Correlation\",\n    y = \"Number of Shuffles\"\n  ) +\n  theme(plot.caption = element_text(hjust = 0))"
+  },
+  {
+    "objectID": "Presentation.html#heathrow-station",
+    "href": "Presentation.html#heathrow-station",
+    "title": "Investigating UK Weather",
+    "section": "Heathrow Station",
+    "text": "Heathrow Station\n\nVisualizing original dataset\n\n\n\n\n\n\n\n\n\n\n\n\nThe calculated correlation:  -0.482847"
+  },
+  {
+    "objectID": "Presentation.html#references",
+    "href": "Presentation.html#references",
+    "title": "Investigating UK Weather",
+    "section": "References",
+    "text": "References\n\nThe Historic UK Meteorological & Climate Data from UK Met Office\nJack Davison scraped data into Tidy Tuesday"
+  },
+  {
+    "objectID": "Presentation.html#lerwick-station",
+    "href": "Presentation.html#lerwick-station",
+    "title": "Investigating UK Weather",
+    "section": "Lerwick Station",
+    "text": "Lerwick Station"
   }
 ]
