@@ -205,22 +205,50 @@
   {
     "objectID": "Presentation.html#introduction",
     "href": "Presentation.html#introduction",
-    "title": "Presentation",
+    "title": "Investigating UK Weather",
     "section": "Introduction",
-    "text": "Introduction"
+    "text": "Introduction\n\nDramatic change in weather in July\nClimate Change\n\n\n\n\n\nResearch Question\n\n\nIs there a correlation between maximum temperature and total rainfall in July?"
   },
   {
     "objectID": "Presentation.html#dataset",
     "href": "Presentation.html#dataset",
-    "title": "Presentation",
+    "title": "Investigating UK Weather",
     "section": "Dataset",
-    "text": "Dataset"
+    "text": "Dataset\n\n\nCode\nlibrary(tidyverse)\nlibrary(ggplot2)\n\nuk_weather &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-21/historic_station_met.csv')\n\n\n\nThe Historic UK Meteorological & Climate Data from UK Met Office\nJack Davison scraped data into Tidy Tuesday"
   },
   {
     "objectID": "Presentation.html#heathrow",
     "href": "Presentation.html#heathrow",
-    "title": "Presentation",
+    "title": "Investigating UK Weather",
     "section": "Heathrow",
-    "text": "Heathrow\n\n\n\nHeathrow"
+    "text": "Heathrow\n\n\nCode\nheathrow_july &lt;- uk_weather |&gt;\n  filter(station == \"heathrow\", month == 7) |&gt;\n  select(station, month, year, tmax, rain) \n\nggplot(heathrow_july, aes(x = tmax, y = rain))+\n  geom_point() +\n  labs(\n    title = \"Heathrow Rainfall vs Max Temperature in July 1948-2024\",\n    x = \"Maximum Temperature (°C)\", \n    y = \"Rainfall (mm)\", \n    caption = \"Figure 1\"\n    ) +\n  theme(plot.caption = element_text(hjust = 0))"
+  },
+  {
+    "objectID": "Presentation.html#correlation",
+    "href": "Presentation.html#correlation",
+    "title": "Investigating UK Weather",
+    "section": "Correlation",
+    "text": "Correlation\n\n\nCode\ncorrelation_heathrow &lt;- heathrow_july |&gt;\n  summarize(r = cor(tmax, rain)) |&gt;\n  pull(r)\ncat(\"The calculated correlation between rainfall and maximum temperature at Heathrow station is: \", correlation_heathrow)\n\n\nThe calculated correlation between rainfall and maximum temperature at Heathrow station is:  -0.482847"
+  },
+  {
+    "objectID": "Presentation.html#interactive-map",
+    "href": "Presentation.html#interactive-map",
+    "title": "Presentation",
+    "section": "Interactive Map",
+    "text": "Interactive Map"
+  },
+  {
+    "objectID": "Presentation.html#hypothesis-testing",
+    "href": "Presentation.html#hypothesis-testing",
+    "title": "Investigating UK Weather",
+    "section": "Hypothesis Testing",
+    "text": "Hypothesis Testing"
+  },
+  {
+    "objectID": "Presentation.html#meteorological-stations",
+    "href": "Presentation.html#meteorological-stations",
+    "title": "Investigating UK Weather",
+    "section": "Meteorological Stations",
+    "text": "Meteorological Stations"
   }
 ]

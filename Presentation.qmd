@@ -1,13 +1,15 @@
 ---
-title: "Presentation"
+title: "Investigating UK Weather"
 author: "Sabina Peterson Rajalingam"
 subtitle: ""
 format:
   revealjs:
+    incremental: true   
     scrollable: true
     slide-number: true
     show-slide-number: all
     embed-resources: true
+code-fold: true
 execute:
   echo: true
   warning: false
@@ -16,16 +18,58 @@ execute:
 
 ## Dataset
 
+```{r}
+library(tidyverse)
+library(ggplot2)
+
+uk_weather <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-21/historic_station_met.csv')
+```
+
+- The Historic UK Meteorological & Climate Data from [UK Met Office](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data) 
+- [Jack Davison](https://github.com/jack-davison) scraped data into [Tidy Tuesday](https://rfordatascience.github.io/tidytuesday/data/2025/2025-10-21/readme.html)
+
 
 ## Introduction 
-
+- Dramatic change in weather in July 
+- Climate Change
+ 
+:::: {.fragment}
+::: {.callout-tip icon="false"}
+## Research Question
+**Is there a correlation between maximum temperature and total rainfall in July?**
+:::
+::::
 
 
 ## Heathrow 
 
-![Heathrow](heathrow.jpg)
+```{r}
+heathrow_july <- uk_weather |>
+  filter(station == "heathrow", month == 7) |>
+  select(station, month, year, tmax, rain) 
+
+ggplot(heathrow_july, aes(x = tmax, y = rain))+
+  geom_point() +
+  labs(
+    title = "Heathrow Rainfall vs Max Temperature in July 1948-2024",
+    x = "Maximum Temperature (°C)", 
+    y = "Rainfall (mm)", 
+    caption = "Figure 1"
+    ) +
+  theme(plot.caption = element_text(hjust = 0)) 
+```
+
+![](images/heathrow.png)
 
 
 
+## Correlation
 
+```{r}
+correlation_heathrow <- heathrow_july |>
+  summarize(r = cor(tmax, rain)) |>
+  pull(r)
+cat("The calculated correlation between rainfall and maximum temperature at Heathrow station is: ", correlation_heathrow)
+```
 
+## Hypothesis Testing
