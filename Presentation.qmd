@@ -115,6 +115,11 @@ shuffled_heathrow |>
   theme(plot.caption = element_text(hjust = 0)) 
 ```
 
+## P-Value 
+```{r}
+shuffled_heathrow |> # calculating the p value
+  summarize(p_value = mean(abs(correlation) >= abs(correlation_heathrow)))
+```
 
 ## Lerwick Station
 - Visualizing original dataset
@@ -175,6 +180,14 @@ shuffled_lerwick |>
   )+
   theme(plot.caption = element_text(hjust = 0)) 
 ```
+
+# P-Value 
+```{r}
+shuffled_lerwick |>
+  summarize(p_value = mean(abs(correlation) >= abs(correlation_lerwick)))
+```
+
+- if p value > 0.05 data fails to reject the null hypothesis
 
 
 ## References 

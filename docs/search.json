@@ -173,5 +173,12 @@
     "title": "UK Weather",
     "section": "References",
     "text": "References\nThe Historic UK Meteorological & Climate Data has been provided by the UK Met Office which is the national weather service in the UK. Thank you to Jack Davison who scraped the data and published it to Tidy Tuesday\n\nCitations\n“Historic Station Data.” Met Office, 15 May 2019, https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data.\n“Jack-Davison (Jack Davison).” GitHub, https://github.com/jack-davison."
+  },
+  {
+    "objectID": "Presentation.html#p-value",
+    "href": "Presentation.html#p-value",
+    "title": "Investigating UK Weather",
+    "section": "P-Value",
+    "text": "P-Value\n\n\nCode\nshuffled_heathrow |&gt; # calculating the p value\n  summarize(p_value = mean(abs(correlation) &gt;= abs(correlation_heathrow)))\n\n\n# A tibble: 1 × 1\n  p_value\n    &lt;dbl&gt;\n1       0"
   }
 ]
