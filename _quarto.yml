@@ -20,6 +20,8 @@ website:
         href: Data_Ethics.qmd
       - text: Stanford Policing Project
         href: Police_Data.qmd
+      - href: presentation.qmd
+        text: Presentation
 
 format:
   html:

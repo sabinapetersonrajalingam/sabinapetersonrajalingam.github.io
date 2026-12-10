@@ -17,6 +17,9 @@ library(tidyverse)
 library(ggplot2)
 
 office_lines <- read.csv("the-office_lines.csv") # reading the TidyTuesday link to convert to a table in R
+
+office_lines <- office_lines |>
+  mutate(Character = str_replace(Character, "^Michel$", "Michael")) # fixes the spelling mistake of Michael
 ```
  
 
@@ -26,6 +29,7 @@ office_lines <- read.csv("the-office_lines.csv") # reading the TidyTuesday link 
 The code below gives you a ranking of each character, calculating the length of lines for each character from The Office. I calculated the length of each line for each character and the summed up the length of all of their lines. 
 
 ```{r}
+
 office_lines_changed <- office_lines |> # creating a new table 
   group_by(Character) |>
   mutate(line_length = str_length(Line))|> # calculates the line of each character

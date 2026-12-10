@@ -214,7 +214,7 @@
     "href": "Presentation.html#dataset",
     "title": "Investigating UK Weather",
     "section": "Dataset",
-    "text": "Dataset\n\nDramatic change in weather in July\nClimate Change\n\n\n\n\n\nResearch Question\n\n\nIs there a correlation between maximum temperature and total rainfall in July?"
+    "text": "Dataset\n\nDramatic change in weather in July\nRain in the UK\n\n\n\n\n\nResearch Question\n\n\nIs there a correlation between maximum temperature and total rainfall in July?"
   },
   {
     "objectID": "Presentation.html#heathrow",
@@ -277,6 +277,13 @@
     "href": "Presentation.html#lerwick-station",
     "title": "Investigating UK Weather",
     "section": "Lerwick Station",
-    "text": "Lerwick Station"
+    "text": "Lerwick Station\n\nVisualizing original dataset\n\n\n\n\n\n\n\n\n\n\n\n\nThe calculated correlation between rainfall and maximum temperature at Lerwick\n station is:  -0.05910021"
+  },
+  {
+    "objectID": "Presentation.html#hypothesis-testing-1",
+    "href": "Presentation.html#hypothesis-testing-1",
+    "title": "Investigating UK Weather",
+    "section": "Hypothesis Testing",
+    "text": "Hypothesis Testing\n\nNull Hypothesis: rain and max temp happen by random chance"
   }
 ]

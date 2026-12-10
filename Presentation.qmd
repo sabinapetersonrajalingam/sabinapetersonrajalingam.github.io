@@ -28,7 +28,7 @@ uk_weather <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience
 ```
 
 - Dramatic change in weather in July 
-- Climate Change
+- Rain in the UK
  
 :::: {.fragment}
 ::: {.callout-tip icon="false"}
@@ -117,6 +117,64 @@ shuffled_heathrow |>
 
 
 ## Lerwick Station
+- Visualizing original dataset
+
+```{r}
+#| echo: false
+lerwick_july <- uk_weather |>
+  filter(station == "lerwick", month == 7) |>
+  select(station, month, year, tmax, rain)
+
+ggplot(lerwick_july, aes(x = tmax, y = rain))+
+  geom_point() +
+  labs(
+    title = "Lerwick Rainfall vs Max Temperature in July 1931-2024", 
+    x = "Maximum Temperature (°C)", 
+    y = "Rainfall (mm)", 
+    caption = "Figure 4"
+    )+ 
+  theme(plot.caption = element_text(hjust = 0)) 
+```
+
+```{r}
+#| echo: false
+correlation_lerwick <- lerwick_july |>
+  summarize(r = cor(tmax, rain)) |>
+  pull(r)
+cat("The calculated correlation between rainfall and maximum temperature at Lerwick\n station is: ", correlation_lerwick)
+```
+
+
+## Hypothesis Testing
+- Null Hypothesis: rain and max temp happen by random chance
+
+```{r}
+#| echo: false
+set.seed(47)
+shuffled_lerwick <- map(1:1000, shuffle_correlation, dataframe = lerwick_july)|>
+list_rbind()
+
+shuffled_lerwick |>
+  ggplot(aes(x = correlation)) +
+  geom_histogram(binwidth = 0.02) +
+  geom_vline(xintercept = correlation_lerwick, color = "red", linewidth = 1)+
+  annotate(
+    "text",
+    x = correlation_lerwick,
+    y = Inf,
+    label = paste("observed r =", round(correlation_lerwick, 3)), # original correlation value
+    color = "red",
+    hjust = -0.05,
+    vjust = 1.5
+  ) +
+  labs(
+    title = "Correlation of Shuffled Temperature vs Rainfall at Lerwick", 
+    x = "Temperature and Rainfall Correlation",
+    y = "Number of Shuffles", 
+    caption = "Figure 6"
+  )+
+  theme(plot.caption = element_text(hjust = 0)) 
+```
 
 
 ## References 
