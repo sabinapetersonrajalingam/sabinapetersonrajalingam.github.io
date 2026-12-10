@@ -223,7 +223,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>uk_weather <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">'https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-21/historic_station_met.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>uk_weather <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">'https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-21/historic_station_met.csv'</span>) <span class="co"># reading the TidyTuesday link to convert to a table in R</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In the UK, the weather is varied: some months bring very high temperatures, while others are cold. July is known to be one of the months whose weather has changed the most over the years. Using weather data from the 1940s to the 2020s from several weather stations around the UK, I hope to compare rainfall with maximum temperature in July of each year. Rain can occur at both low and high temperatures, how can we begin to understand the relationship bewteen rainfall and temperature?</p>
@@ -235,15 +235,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="welcome-to-heathrow" class="level5">
 <h5 class="anchored" data-anchor-id="welcome-to-heathrow">Welcome to Heathrow!</h5>
 <p>If you are traveling to London, England you might land in London Heathrow Airport. It is one of the world’s busiest aviation hubs. Fun Fact! Did you know that there is in fact a secret terminal called <a href="https://www.heathrow.com/heathrow-blog/the-windsor-by-heathrow#">The Windsor</a> where only royal family members, diplomats, and VIP flyers can take off from?</p>
-<p>From the data in the UK weather dataset, here is the scatterplot that helps us understand how rainfall and maximum temperature in the month of July are possibly related.</p>
+<p>From the data in the UK weather dataset, here is the original scatterplot that helps us understand how rainfall and maximum temperature in the month of July are possibly related.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>heathrow_july <span class="ot">&lt;-</span> uk_weather <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(station <span class="sc">==</span> <span class="st">"heathrow"</span>, month <span class="sc">==</span> <span class="dv">7</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(station, month, year, tmax, rain) </span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(station, month, year, tmax, rain)  <span class="co"># selecting heathrow station weather in July</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>graph1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(heathrow_july, <span class="fu">aes</span>(<span class="at">x =</span> tmax, <span class="at">y =</span> rain))<span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(heathrow_july, <span class="fu">aes</span>(<span class="at">x =</span> tmax, <span class="at">y =</span> rain))<span class="sc">+</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Heathrow Rainfall vs Max Temperature in July 1948-2024"</span>,</span>
@@ -251,17 +251,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Rainfall (mm)"</span>, </span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 1"</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="dv">0</span>)) </span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"heathrow.png"</span>, <span class="at">plot =</span> graph1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="dv">0</span>)) <span class="co"># aligns the title to the left</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="UK_Weather_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatterplot with maximum temperature in centigrade on the x-axis and rainfall in millimeters on the y-axis. The graph pertains to the Heathrow Station Rainfall vs Maximum tempertaure in July. Overall a greater temperature correlates with a lower rainfall." width="672"></p>
+</figure>
+</div>
+</div>
 </div>
 <p>Figure 1 illustrates the relationship between maximum temperature in July and rainfall at the Heathrow Station. The general trend shows larger temperatures are associated with less rainfall, however, we cannot determination that there is a causal relationship between the two vairables.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>correlation_heathrow <span class="ot">&lt;-</span> heathrow_july <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">r =</span> <span class="fu">cor</span>(tmax, rain)) <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">r =</span> <span class="fu">cor</span>(tmax, rain)) <span class="sc">|&gt;</span> <span class="co"># calculating the correlation of the two variables</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(r)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"The calculated correlation between rainfall and maximum temperature at Heathrow</span><span class="sc">\n</span><span class="st"> station is: "</span>, correlation_heathrow)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -278,15 +283,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>shuffle_points <span class="ot">&lt;-</span> <span class="cf">function</span>(num, dataframe) {</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>shuffle_points <span class="ot">&lt;-</span> <span class="cf">function</span>(num, dataframe) { <span class="co"># creating a function that shuffles the points of temperature randomly </span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  dataframe <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">shuffle_temp =</span> <span class="fu">sample</span>(tmax))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">shuffle_temp =</span> <span class="fu">sample</span>(tmax)) <span class="co"># returns a dataframe of the random shuffled data</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>shuffle_correlation <span class="ot">&lt;-</span> <span class="cf">function</span>(num, dataframe){</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>shuffle_correlation <span class="ot">&lt;-</span> <span class="cf">function</span>(num, dataframe){ <span class="co"># shuffles the maximum temperature </span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  dataframe <span class="sc">|&gt;</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">shuffle_tmax =</span> <span class="fu">sample</span>(tmax))<span class="sc">|&gt;</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">correlation =</span> <span class="fu">cor</span>(shuffle_tmax, rain))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">correlation =</span> <span class="fu">cor</span>(shuffle_tmax, rain)) <span class="co"># calculates 1 correalation value between the shuffled temperature and rainfall</span></span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -299,9 +304,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">47</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>shuffle_plot_heathrow <span class="ot">&lt;-</span> <span class="fu">shuffle_points</span>(<span class="dv">1</span>, heathrow_july)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>shuffle_plot_heathrow <span class="ot">&lt;-</span> <span class="fu">shuffle_points</span>(<span class="dv">1</span>, heathrow_july) <span class="co"># example of shuffling once</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>graph2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(shuffle_plot_heathrow, <span class="fu">aes</span>(<span class="at">x =</span> shuffle_temp, <span class="at">y =</span> rain)) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(shuffle_plot_heathrow, <span class="fu">aes</span>(<span class="at">x =</span> shuffle_temp, <span class="at">y =</span> rain)) <span class="sc">+</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Heathrow Rainfall vs. Shuffled Max Temperature"</span>,</span>
@@ -309,10 +314,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Rainfall (mm)"</span>, </span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 2"</span></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="dv">0</span>)) </span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"heathrow_shuffle.png"</span>, <span class="at">plot =</span> graph2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="dv">0</span>)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="UK_Weather_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Scatterplot with shuffled maximum temperature in centigrade on the x-axis and rainfall in millimeters on the y-axis. The graph pertains to the Heathrow Rainfall vs shuffled maximum tempertaure in July. Overall it is hard to tell that there is a correlation between shuffle temperature and rainfall." width="672"></p>
+</figure>
+</div>
+</div>
 </div>
 <p>Figure 2 represents the shuffled maximum temperatures vs the rainfall when the temperatures are shuffled once. In simple terms, the assigned maximum temperatures have been shuffled randomly. In the graph above we can see that the shuffled temperatures don’t have a similar negative correlation as the original graph. To understand more we need to map the shuffle function multiple times. By mapping we are iterating the shuffling correlation function a thousand times which will give us lots of data points.</p>
 <div class="cell">
@@ -320,10 +330,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">47</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>shuffled_heathrow <span class="ot">&lt;-</span> <span class="fu">map</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">1000</span>, shuffle_correlation, <span class="at">dataframe =</span> heathrow_july)<span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">list_rbind</span>()   </span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">list_rbind</span>()   <span class="co"># shuffling a thousand times </span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>shuffled_heathrow <span class="sc">|&gt;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> correlation)) <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> correlation)) <span class="sc">+</span> <span class="co"># plotting the correlation</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.02</span>) <span class="sc">+</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> correlation_heathrow, <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>)<span class="sc">+</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
@@ -337,7 +347,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Correlation of Shuffled Temperature vs Rainfall at Heathrow"</span>, </span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Temperature and Rainfall Correlation"</span>,</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Shuffled Temperature and Rainfall Correlation"</span>,</span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Shuffles"</span>, </span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Figure 3"</span></span>
 <span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
@@ -346,7 +356,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="UK_Weather_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="UK_Weather_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" alt="Bar chart of shuffled temperature and rainfall correlation vs the number of shuffles at Heathrow Station in July. The shape of the graph follows the shape of a hill centered at 0.00 correlation. There is also a red line to the left of the hill which is the observed correlation value of the original data set -0.48. The red line doesn't overlap with any of the shuffled temperature and rainfall correlation values. Since the correlation is far from the correlation calculated by the random shuffling temperature, we can make the conclusion that there is a negative correlation: In July, larger temperature values are associated with less rainfall." width="672"></p>
 </figure>
 </div>
 </div>
@@ -357,7 +367,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>shuffled_heathrow <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>shuffled_heathrow <span class="sc">|&gt;</span> <span class="co"># calculating the p value</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">p_value =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(correlation) <span class="sc">&gt;=</span> <span class="fu">abs</span>(correlation_heathrow)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
@@ -393,12 +403,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="UK_Weather_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="UK_Weather_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Scatterplot with maximum temperature in centigrade on the x-axis and rainfall in millimeters on the y-axis. The graph pertains to the Lerwick Station Rainfall vs Maximum tempertaure in July. The points are more scattered than Heathrow Station and don't follow a general trend." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Figure 4 above shows a plot of the maximum temperatures during July vs the rainfall measured at Lerwick Station. In comparison to Figure 1 (Heathrow Station), the dots are more scattered and don’t follow a general trend.</p>
+<p>Figure 4 above is an introduction to the data. The plot shows the maximum temperatures during July vs the rainfall measured at Lerwick Station. In comparison to Figure 1 (Heathrow Station), the dots are more scattered and don’t follow a general trend.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -420,7 +430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>shuffle_plot_lerwick <span class="ot">&lt;-</span> <span class="fu">shuffle_points</span>(<span class="dv">1</span>, lerwick_july)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>shuffle_plot_lerwick <span class="ot">&lt;-</span> <span class="fu">shuffle_points</span>(<span class="dv">1</span>, lerwick_july) </span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(shuffle_plot_lerwick, <span class="fu">aes</span>(<span class="at">x =</span> shuffle_temp, <span class="at">y =</span> rain)) <span class="sc">+</span></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
@@ -435,7 +445,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="UK_Weather_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="UK_Weather_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" alt="Scatterplot with shuffled maximum temperature in centigrade on the x-axis and rainfall in millimeters on the y-axis at Lerwick Station in July. The temperature has been shuffled once. The dots don't follow a singular trend as for many temperature values there are many different rainfall values." width="672"></p>
 </figure>
 </div>
 </div>
@@ -456,7 +466,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"text"</span>,</span>
 <span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> correlation_lerwick,</span>
 <span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">Inf</span>,</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"observed r ="</span>, <span class="fu">round</span>(correlation_lerwick, <span class="dv">3</span>)),</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"observed r ="</span>, <span class="fu">round</span>(correlation_lerwick, <span class="dv">3</span>)), <span class="co"># original correlation value</span></span>
 <span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"red"</span>,</span>
 <span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.05</span>,</span>
 <span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="fl">1.5</span></span>
@@ -472,7 +482,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="UK_Weather_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="UK_Weather_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" alt="Bar chart of shuffled temperature and rainfall correlation vs the number of shuffles at Lerwick Station in July. The shape of the graph follows the shape of a hill centered at 0.00 correlation. There is also a red line slightly to the left of the center of the hill which is the observed correlation value of the original data set -0.059. The red line overlaps with the correlation of the shuffled temperature and rainfall. Since the correlation values fall in the region where randomness could have occured, we need more information/cannot make a conclusion that these two variables depend on each other directly." width="672"></p>
 </figure>
 </div>
 </div>
@@ -502,6 +512,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <p>The Historic UK Meteorological &amp; Climate Data has been provided by the <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data">UK Met Office</a> which is the national weather service in the UK. Thank you to <a href="https://github.com/jack-davison">Jack Davison</a> who scraped the data and published it to <a href="https://rfordatascience.github.io/tidytuesday/data/2025/2025-10-21/readme.html">Tidy Tuesday</a></p>
+<section id="citations" class="level4">
+<h4 class="anchored" data-anchor-id="citations">Citations</h4>
+<p>“Historic Station Data.” <em>Met Office</em>, 15 May 2019, https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data.</p>
+<p>“Jack-Davison (Jack Davison).” <em>GitHub</em>, https://github.com/jack-davison.</p>
+</section>
 </section>
 </section>
 <section id="shiny-app" class="level1">

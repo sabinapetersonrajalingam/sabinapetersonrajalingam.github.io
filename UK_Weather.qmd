@@ -14,7 +14,7 @@ The UK Weather data set explores climate data such as mean daily minimum and max
 library(tidyverse)
 library(ggplot2)
 
-uk_weather <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-21/historic_station_met.csv')
+uk_weather <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-21/historic_station_met.csv') # reading the TidyTuesday link to convert to a table in R
 ```
 
 
@@ -31,14 +31,16 @@ To understand the question, I have chosen to focus on two stations: Heathrow and
 
 If you are traveling to London, England you might land in London Heathrow Airport. It is one of the world's busiest aviation hubs. Fun Fact! Did you know that there is in fact a secret terminal called [The Windsor](https://www.heathrow.com/heathrow-blog/the-windsor-by-heathrow#) where only royal family members, diplomats, and VIP flyers can take off from?
 
-From the data in the UK weather dataset, here is the scatterplot that helps us understand how rainfall and maximum temperature in the month of July are possibly related. 
+From the data in the UK weather dataset, here is the original scatterplot that helps us understand how rainfall and maximum temperature in the month of July are possibly related. 
 
 ```{r}
+#| fig-alt: "Scatterplot with maximum temperature in centigrade on the x-axis and rainfall in millimeters on the y-axis. The graph pertains to the Heathrow Station Rainfall vs Maximum tempertaure in July. Overall a greater temperature correlates with a lower rainfall."
+
 heathrow_july <- uk_weather |>
   filter(station == "heathrow", month == 7) |>
-  select(station, month, year, tmax, rain) 
+  select(station, month, year, tmax, rain)  # selecting heathrow station weather in July
 
-graph1 <- ggplot(heathrow_july, aes(x = tmax, y = rain))+
+ggplot(heathrow_july, aes(x = tmax, y = rain))+
   geom_point() +
   labs(
     title = "Heathrow Rainfall vs Max Temperature in July 1948-2024",
@@ -46,20 +48,18 @@ graph1 <- ggplot(heathrow_july, aes(x = tmax, y = rain))+
     y = "Rainfall (mm)", 
     caption = "Figure 1"
     ) +
-  theme(plot.caption = element_text(hjust = 0)) 
+  theme(plot.caption = element_text(hjust = 0)) # aligns the title to the left
 
-ggsave("heathrow.png", plot = graph1)
 ```
 
 Figure 1 illustrates the relationship between maximum temperature in July and rainfall at the Heathrow Station. The general trend shows larger temperatures are associated with less rainfall, however, we cannot determination that there is a causal relationship between the two vairables.
 
 ```{r}
 correlation_heathrow <- heathrow_july |>
-  summarize(r = cor(tmax, rain)) |>
+  summarize(r = cor(tmax, rain)) |> # calculating the correlation of the two variables
   pull(r)
 cat("The calculated correlation between rainfall and maximum temperature at Heathrow\n station is: ", correlation_heathrow)
 ```
-
 
 
 ## Hypothesis Testing
@@ -68,15 +68,15 @@ To begin our investigation of the research question, we need to test the null hy
 
 
 ```{r}
-shuffle_points <- function(num, dataframe) {
+shuffle_points <- function(num, dataframe) { # creating a function that shuffles the points of temperature randomly 
   dataframe |>
-    mutate(shuffle_temp = sample(tmax))
+    mutate(shuffle_temp = sample(tmax)) # returns a dataframe of the random shuffled data
 }
 
-shuffle_correlation <- function(num, dataframe){
+shuffle_correlation <- function(num, dataframe){ # shuffles the maximum temperature 
   dataframe |>
     mutate(shuffle_tmax = sample(tmax))|>
-    summarize(correlation = cor(shuffle_tmax, rain))
+    summarize(correlation = cor(shuffle_tmax, rain)) # calculates 1 correalation value between the shuffled temperature and rainfall
 }
 ```
 
@@ -87,10 +87,12 @@ The second function, shuffle_correlation(), takes in a data frame, randomly shuf
 ## Applying Hypothesis Testing to Heathrow Data
 
 ```{r}
-set.seed(47)
-shuffle_plot_heathrow <- shuffle_points(1, heathrow_july)
+#| fig-alt: "Scatterplot with shuffled maximum temperature in centigrade on the x-axis and rainfall in millimeters on the y-axis. The graph pertains to the Heathrow Rainfall vs shuffled maximum tempertaure in July. Overall it is hard to tell that there is a correlation between shuffle temperature and rainfall."
 
-graph2 <- ggplot(shuffle_plot_heathrow, aes(x = shuffle_temp, y = rain)) +
+set.seed(47)
+shuffle_plot_heathrow <- shuffle_points(1, heathrow_july) # example of shuffling once
+
+ggplot(shuffle_plot_heathrow, aes(x = shuffle_temp, y = rain)) +
   geom_point() +
   labs(
     title = "Heathrow Rainfall vs. Shuffled Max Temperature",
@@ -99,19 +101,19 @@ graph2 <- ggplot(shuffle_plot_heathrow, aes(x = shuffle_temp, y = rain)) +
     caption = "Figure 2"
   ) +
   theme(plot.caption = element_text(hjust = 0)) 
-
-ggsave("heathrow_shuffle.png", plot = graph2)
 ```
 
 Figure 2 represents the shuffled maximum temperatures vs the rainfall when the temperatures are shuffled once. In simple terms, the assigned maximum temperatures have been shuffled randomly. In the graph above we can see that the shuffled temperatures don't have a similar negative correlation as the original graph. To understand more we need to map the shuffle function multiple times. By mapping we are iterating the shuffling correlation function a thousand times which will give us lots of data points.
 
 ```{r}
+#| fig-alt: "Bar chart of shuffled temperature and rainfall correlation vs the number of shuffles at Heathrow Station in July. The shape of the graph follows the shape of a hill centered at 0.00 correlation. There is also a red line to the left of the hill which is the observed correlation value of the original data set -0.48. The red line doesn't overlap with any of the shuffled temperature and rainfall correlation values. Since the correlation is far from the correlation calculated by the random shuffling temperature, we can make the conclusion that there is a negative correlation: In July, larger temperature values are associated with less rainfall."
+
 set.seed(47)
 shuffled_heathrow <- map(1:1000, shuffle_correlation, dataframe = heathrow_july)|>
-list_rbind()   
+list_rbind()   # shuffling a thousand times 
 
 shuffled_heathrow |>
-  ggplot(aes(x = correlation)) +
+  ggplot(aes(x = correlation)) + # plotting the correlation
   geom_histogram(binwidth = 0.02) +
   geom_vline(xintercept = correlation_heathrow, color = "red", linewidth = 1)+
   annotate(
@@ -125,7 +127,7 @@ shuffled_heathrow |>
   ) +
   labs(
     title = "Correlation of Shuffled Temperature vs Rainfall at Heathrow", 
-    x = "Temperature and Rainfall Correlation",
+    x = "Shuffled Temperature and Rainfall Correlation",
     y = "Number of Shuffles", 
     caption = "Figure 3"
   ) +
@@ -137,7 +139,7 @@ Figure 3 represents the mapped correlation values for rainfall and maximum tempe
 
 #### P-Value
 ```{r}
-shuffled_heathrow |>
+shuffled_heathrow |> # calculating the p value
   summarize(p_value = mean(abs(correlation) >= abs(correlation_heathrow)))
 ```
 
@@ -149,6 +151,8 @@ The p-value calculated above supports the previous statement that we reject the 
 While Heathrow Station resides just outside of central London, Lerwick is the most northern meteorological station in the UK. As a result, I wondered if the correlation between maximum temperature and rainfall in July would be any different. 
 
 ```{r}
+#| fig-alt: "Scatterplot with maximum temperature in centigrade on the x-axis and rainfall in millimeters on the y-axis. The graph pertains to the Lerwick Station Rainfall vs Maximum tempertaure in July. The points are more scattered than Heathrow Station and don't follow a general trend."
+
 lerwick_july <- uk_weather |>
   filter(station == "lerwick", month == 7) |>
   select(station, month, year, tmax, rain)
@@ -164,7 +168,7 @@ ggplot(lerwick_july, aes(x = tmax, y = rain))+
   theme(plot.caption = element_text(hjust = 0)) 
 ```
 
-Figure 4 above shows a plot of the maximum temperatures during July vs the rainfall measured at Lerwick Station. In comparison to Figure 1 (Heathrow Station), the dots are more scattered and don't follow a general trend. 
+Figure 4 above is an introduction to the data. The plot shows the maximum temperatures during July vs the rainfall measured at Lerwick Station. In comparison to Figure 1 (Heathrow Station), the dots are more scattered and don't follow a general trend. 
 
 ```{r}
 correlation_lerwick <- lerwick_july |>
@@ -178,8 +182,10 @@ cat("The calculated correlation between rainfall and maximum temperature at Lerw
 Again, to begin our investigation of the correlation between rainfall and maximum temperature we need to test the null hypothesis. The null hypothesis is the test that there is no relationship between these two variables. We are testing if the values of rainfall and maximum temperature happen just by random chance.
 
 ```{r}
+#| fig-alt: "Scatterplot with shuffled maximum temperature in centigrade on the x-axis and rainfall in millimeters on the y-axis at Lerwick Station in July. The temperature has been shuffled once. The dots don't follow a singular trend as for many temperature values there are many different rainfall values."
+
 set.seed(123)
-shuffle_plot_lerwick <- shuffle_points(1, lerwick_july)
+shuffle_plot_lerwick <- shuffle_points(1, lerwick_july) 
 
 ggplot(shuffle_plot_lerwick, aes(x = shuffle_temp, y = rain)) +
   geom_point() +
@@ -195,6 +201,8 @@ ggplot(shuffle_plot_lerwick, aes(x = shuffle_temp, y = rain)) +
 Similar to Figure 2, Figure 5 illustrates the shuffled maximum temperatures vs rainfall in Lerwick Station when the temperatures were shuffled once. However, to investigate the null hypothesis we map the shuffle function of the lerwick data multiple times.
 
 ```{r}
+#| fig-alt: "Bar chart of shuffled temperature and rainfall correlation vs the number of shuffles at Lerwick Station in July. The shape of the graph follows the shape of a hill centered at 0.00 correlation. There is also a red line slightly to the left of the center of the hill which is the observed correlation value of the original data set -0.059. The red line overlaps with the correlation of the shuffled temperature and rainfall. Since the correlation values fall in the region where randomness could have occured, we need more information/cannot make a conclusion that these two variables depend on each other directly."
+
 set.seed(47)
 shuffled_lerwick <- map(1:1000, shuffle_correlation, dataframe = lerwick_july)|>
 list_rbind()
@@ -207,7 +215,7 @@ shuffled_lerwick |>
     "text",
     x = correlation_lerwick,
     y = Inf,
-    label = paste("observed r =", round(correlation_lerwick, 3)),
+    label = paste("observed r =", round(correlation_lerwick, 3)), # original correlation value
     color = "red",
     hjust = -0.05,
     vjust = 1.5
@@ -237,12 +245,15 @@ According to statistics, if the p value is greater than a value of 0.05, then th
 My original research question was intended to investigate if there has been a relationship between rainfall and maximum temperature in the UK from 1930s-2024 in the month of July. Using two stations far from each other I was able to find different results. In the Heathrow Station, there was a correlation between rainfall and maximum temperature in July. Generally as the maximum temperature increased, the rainfall decreased. The observed data shows a correlation or association, not necessarily a causation. When performing hypothesis testing, we reject the null hypothesis. However, Lerwick Station was quite different. There was no strong correlation between rainfall and maximum temperature and therefore we fail to reject the null hypothesis. In other words, the observed correlation is consistent with the correlation that random shuffling produces.
 
 
-
 ## References
 
 The Historic UK Meteorological & Climate Data has been provided by the [UK Met Office](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data) which is the national weather service in the UK. Thank you to [Jack Davison](https://github.com/jack-davison) who scraped the data and published it to [Tidy Tuesday](https://rfordatascience.github.io/tidytuesday/data/2025/2025-10-21/readme.html)
 
 
+#### Citations
+“Historic Station Data.” *Met Office*, 15 May 2019, https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data.
+
+“Jack-Davison (Jack Davison).” *GitHub*, https://github.com/jack-davison.
 
 # Shiny App
 
