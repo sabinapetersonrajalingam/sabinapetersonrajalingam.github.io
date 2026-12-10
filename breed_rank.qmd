@@ -23,7 +23,8 @@ breed_rank_all <- readr::read_csv('https://raw.githubusercontent.com/rfordatasci
 
 
 ```{r}
-#| fig-alt: "Scatterplot of Dog Breed Ranks from 2013 and 2020 where we see the rankings across those two years hasn't changed by much"
+#| fig-alt: "Scatterplot with 2013 rank on the x-axis and 2020 rank on the y-axis, one point per dog breed, plus a red diagonal line where ranks are equal. Most points cluster tightly around the line, showing breed rankings stayed fairly stable between 2013 and 2020."
+
 
 ggplot(breed_rank_all, aes(x = `2013 Rank`, y = `2020 Rank`)) + 
     geom_point() +
