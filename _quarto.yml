@@ -21,7 +21,7 @@ website:
       - text: Stanford Policing Project
         href: Police_Data.qmd
       - text: Presentation
-        href: Presentation.qmd
+        href: Presentation.html
 
 format:
   html:
