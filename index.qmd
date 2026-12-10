@@ -10,9 +10,6 @@ about:
   - text: GitHub
     href: https://github.com/sabinapetersonrajalingam/sabinapetersonrajalingam.github.io
     target: _blank 
-  - text: Presetation
-    href: http://localhost:3837/Presentation.html#/title-slide
-    target: _blank 
 
 
 ---
