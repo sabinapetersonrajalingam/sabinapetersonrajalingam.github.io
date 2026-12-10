@@ -1,30 +1,38 @@
 ---
-title: "Simpson Episodes"
+title: "Simpsons Episodes"
+code-fold: true
 execute: 
   warning: false 
   message: false
 ---
+# Introduction 
 
 The Simpsons Episodes data set contains information on the episodes from the TV show The Simpsons. Episodes and script lines have been filtered to only include episodes from 2010 to 2016. The data contains information about the imdb rating, voting, number in the series, season, title, views, and more.
+
+# Data Visualization
 
 ```{r}
 library(tidyverse)
 library(ggplot2)
 
-simpsons_episodes <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-02-04/simpsons_episodes.csv')
+simpsons_episodes <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-02-04/simpsons_episodes.csv') # connecting the TidyTuesday data to a data table in R
 ```
 
 ```{r}
+#| fig-alt: "Scatterplot with view on the x-axis and imdb rating on a scale of 1 to 10 on the y-axis. The graph is almost split into two parts. There are several ratings where the views were at 0 and these ratings span between 6-8.5. The other group of points is around 40,000 views where the ratings average around 7. Generally the greater number of views correlates to a higher rating."
+
 ggplot(simpsons_episodes, aes(x = views, y = imdb_rating)) + 
     geom_point() +
-    labs(title = "Rating vs Views of Simpsons Episodes", subtitle = "Figure 1" )
+    labs(title = "Rating vs Views of Simpsons Episodes", y = "IMDB Rating") # editing the labels on the plot
 ```
 
-Figure 1 compares the imdb rating to the views of each Simpson episode within the data set. While most of the data points are skewed to the right side, there are a handful of episodes that have 0 or close to 0 views, yet relatively good ratings. Overall, the greater the number of views, the greater the rating is.
+The Simpsons Episodes figure above compares the imdb rating to the views of each Simpson episode within the data set. While most of the data points are skewed to the right side, there are a handful of episodes that have 0 or close to 0 views, yet relatively good ratings. Overall, the greater the number of views, the greater the rating is.
 
 
 ## References 
 The Simpsons Episodes data set is [Simpsons Dataset from Kaggle](https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset) which was made available to the public by Prashant Banerjee. Thank you to Nicolas Foss, Ed.D., MS with Iowa HHS who curated the data set in linked in [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-02-04)
 
-#### MLA Citation
-Banerjee, Prashant. “The Simpsons Dataset.” Kaggledatasets, 14 Mar. 2020, https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset. Accessed 5 Dec. 2026.
+#### Citations
+Banerjee, Prashant. “The Simpsons Dataset.” *Kaggledatasets*, 14 Mar. 2020, https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset. Accessed 5 Dec. 2026.
+
+rfordatascience. “Tidytuesday/Data/2025/2025-02-04 at Main · Rfordatascience/Tidytuesday.” *GitHub*, 2025, https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-02-04. Accessed 10 Dec. 2026.

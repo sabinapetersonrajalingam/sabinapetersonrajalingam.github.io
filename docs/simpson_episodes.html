@@ -178,7 +178,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#references" id="toc-references" class="nav-link active" data-scroll-target="#references">References</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-visualization" id="toc-data-visualization" class="nav-link" data-scroll-target="#data-visualization">Data Visualization</a>
+  <ul class="collapse">
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -204,34 +208,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
 <p>The Simpsons Episodes data set contains information on the episodes from the TV show The Simpsons. Episodes and script lines have been filtered to only include episodes from 2010 to 2016. The data contains information about the imdb rating, voting, number in the series, season, title, views, and more.</p>
+</section>
+<section id="data-visualization" class="level1">
+<h1>Data Visualization</h1>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>simpsons_episodes <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">'https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-02-04/simpsons_episodes.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>simpsons_episodes <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">'https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-02-04/simpsons_episodes.csv'</span>) <span class="co"># connecting the TidyTuesday data to a data table in R</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(simpsons_episodes, <span class="fu">aes</span>(<span class="at">x =</span> views, <span class="at">y =</span> imdb_rating)) <span class="sc">+</span> </span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Rating vs Views of Simpsons Episodes"</span>, <span class="at">subtitle =</span> <span class="st">"Figure 1"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Rating vs Views of Simpsons Episodes"</span>, <span class="at">y =</span> <span class="st">"IMDB Rating"</span>) <span class="co"># editing the labels on the plot</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="simpson_episodes_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="simpson_episodes_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatterplot with view on the x-axis and imdb rating on a scale of 1 to 10 on the y-axis. The graph is almost split into two parts. There are several ratings where the views were at 0 and these ratings span between 6-8.5. The other group of points is around 40,000 views where the ratings average around 7. Generally the greater number of views correlates to a higher rating." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Figure 1 compares the imdb rating to the views of each Simpson episode within the data set. While most of the data points are skewed to the right side, there are a handful of episodes that have 0 or close to 0 views, yet relatively good ratings. Overall, the greater the number of views, the greater the rating is.</p>
+<p>The Simpsons Episodes figure above compares the imdb rating to the views of each Simpson episode within the data set. While most of the data points are skewed to the right side, there are a handful of episodes that have 0 or close to 0 views, yet relatively good ratings. Overall, the greater the number of views, the greater the rating is.</p>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <p>The Simpsons Episodes data set is <a href="https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset">Simpsons Dataset from Kaggle</a> which was made available to the public by Prashant Banerjee. Thank you to Nicolas Foss, Ed.D., MS with Iowa HHS who curated the data set in linked in <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-02-04">TidyTuesday</a></p>
-<section id="mla-citation" class="level4">
-<h4 class="anchored" data-anchor-id="mla-citation">MLA Citation</h4>
-<p>Banerjee, Prashant. “The Simpsons Dataset.” Kaggledatasets, 14 Mar.&nbsp;2020, https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset. Accessed 5 Dec.&nbsp;2026.</p>
+<section id="citations" class="level4">
+<h4 class="anchored" data-anchor-id="citations">Citations</h4>
+<p>Banerjee, Prashant. “The Simpsons Dataset.” <em>Kaggledatasets</em>, 14 Mar.&nbsp;2020, https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset. Accessed 5 Dec.&nbsp;2026.</p>
+<p>rfordatascience. “Tidytuesday/Data/2025/2025-02-04 at Main · Rfordatascience/Tidytuesday.” <em>GitHub</em>, 2025, https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-02-04. Accessed 10 Dec.&nbsp;2026.</p>
 
 
+</section>
 </section>
 </section>
 

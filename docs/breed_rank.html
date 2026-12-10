@@ -178,7 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-visualization" id="toc-data-visualization" class="nav-link" data-scroll-target="#data-visualization">Data Visualization</a>
   <ul class="collapse">
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></li>
@@ -211,6 +212,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Introduction</h1>
 <p>The Breed Rank data from the American Kennel Club gives information about different types of breed ranks. The specific dataset called breed_rank_all gives information about the popularity of 195 different types of dog breeds recorded from the years 2013 to 2020.</p>
 <p>In this investigation of dog breed I have decided to learn more about how the rankings for each dog breed changed from 2013 to 2020.</p>
+</section>
+<section id="data-visualization" class="level1">
+<h1>Data Visualization</h1>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -226,23 +230,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(breed_rank_all, <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">2013 Rank</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">2020 Rank</span><span class="st">`</span>)) <span class="sc">+</span> </span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span> <span class="co"># line with slope = 1</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Dog Breed Rankings 2013 vs 2020"</span>, <span class="at">subtitle =</span> <span class="st">"Figure 1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Dog Breed Rankings 2013 vs 2020"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="breed_rank_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatterplot with 2013 rank on the x-axis and 2020 rank on the y-axis, one point per dog breed, plus a red diagonal line where ranks are equal. Most points cluster tightly around the line, showing breed rankings stayed fairly stable between 2013 and 2020." width="672"></p>
+<p><img src="breed_rank_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatterplot with 2013 rank on the x-axis and 2020 rank on the y-axis, one point per dog breed, and a red diagonal line where ranks are equal. Most points are around the red line which shows that breed rankings stayed fairly consistent between 2013 and 2020." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Figure 1 above compares the dog breed rankings from the year 2013 and 2020. I graphed the red line with a slope value of 1 to the data. While the red line lies slightly lower than some of the points, it provides a good estimate to the relationship between the 2013 and 2020 rank. In other words, the ranking of the dog breeds did not change much from 2013 to 2020.</p>
+<p>The Breed Rank figure above compares the dog breed rankings from the year 2013 and 2020. I graphed the red line with a slope value of 1 to the data. While the red line lies slightly lower than some of the points, it provides a good estimate to the relationship between the 2013 and 2020 rank. In other words, the ranking of the dog breeds did not change much from 2013 to 2020.</p>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <p>The Breed Rank data comes from <a href="https://github.com/kkakey/dog_traits_AKC/blob/main/README.md">Breed Rankings Dataset from Kkakey</a> courtesy of <a href="https://www.akc.org/">American Kennel Club</a>. The data has been made available by KKakey through the <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-02-01">TidyTuesday Data Link</a></p>
-<section id="mla-citation" class="level4">
-<h4 class="anchored" data-anchor-id="mla-citation">MLA Citation</h4>
-<p>American Kennel Club. “American Kennel Club.” American Kennel Club, 2017, https://www.akc.org/. Accessed 5 Dec.&nbsp;2026.</p>
+<section id="citations" class="level4">
+<h4 class="anchored" data-anchor-id="citations">Citations</h4>
+<p>American Kennel Club. “American Kennel Club.” <em>American Kennel Club</em>, 2017, https://www.akc.org/. Accessed 5 Dec.&nbsp;2026.</p>
+<p>rfordatascience. “TidyTuesday Data For 2022-02-01.” <em>GitHub</em>, https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-02-01. Accessed 10 Dec.&nbsp;2026.</p>
 
 
 </section>
