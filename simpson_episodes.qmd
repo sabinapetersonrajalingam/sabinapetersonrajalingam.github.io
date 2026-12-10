@@ -33,6 +33,6 @@ The Simpsons Episodes figure above compares the imdb rating to the views of each
 The Simpsons Episodes data set is [Simpsons Dataset from Kaggle](https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset) which was made available to the public by Prashant Banerjee. Thank you to Nicolas Foss, Ed.D., MS with Iowa HHS who curated the data set in linked in [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-02-04)
 
 #### Citations
-Banerjee, Prashant. “The Simpsons Dataset.” *Kaggledatasets*, 14 Mar. 2020, https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset. Accessed 5 Dec. 2026.
+Banerjee, Prashant. “The Simpsons Dataset.” *Kaggledatasets*, 14 Mar. 2020, https://www.kaggle.com/datasets/prashant111/the-simpsons-dataset. 
 
-rfordatascience. “Tidytuesday/Data/2025/2025-02-04 at Main · Rfordatascience/Tidytuesday.” *GitHub*, 2025, https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-02-04. Accessed 10 Dec. 2026.
+rfordatascience. “Tidytuesday/Data/2025/2025-02-04 at Main · Rfordatascience/Tidytuesday.” *GitHub*, 2025, https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-02-04. 

@@ -32,7 +32,7 @@
     "href": "office_lines.html",
     "title": "The Office Quotes",
     "section": "",
-    "text": "The Office data set has information on all of the lines spoken in the American sitcom show, The Office. The data set tracks all lines from all 9 seasons and includes the season, episode, line, character who spoke the line, and what number line it was in the entire show. In total there are 61,306 lines!\n\n\nCode\nlibrary(tidyverse)\nlibrary(ggplot2)\n\noffice_lines &lt;- read.csv(\"the-office_lines.csv\")"
+    "text": "The Office data set has information on all of the lines spoken in the American sitcom show, The Office. The data set tracks all lines from all 9 seasons and includes the season, episode, line, character who spoke the line, and what number line it was in the entire show. In total there are 61,306 lines!\n\n\nCode\nlibrary(tidyverse)\nlibrary(ggplot2)\n\noffice_lines &lt;- read.csv(\"the-office_lines.csv\") # reading the TidyTuesday link to convert to a table in R"
   },
   {
     "objectID": "Untitled-1.html",
@@ -172,7 +172,7 @@
     "href": "breed_rank.html#references",
     "title": "Breed Rankings",
     "section": "References",
-    "text": "References\nThe Breed Rank data comes from Breed Rankings Dataset from Kkakey courtesy of American Kennel Club. The data has been made available by KKakey through the TidyTuesday Data Link\n\nCitations\nAmerican Kennel Club. “American Kennel Club.” American Kennel Club, 2017, https://www.akc.org/. Accessed 5 Dec. 2026.\nrfordatascience. “TidyTuesday Data For 2022-02-01.” GitHub, https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-02-01. Accessed 10 Dec. 2026."
+    "text": "References\nThe Breed Rank data comes from Breed Rankings Dataset from Kkakey courtesy of American Kennel Club. The data has been made available by KKakey through the TidyTuesday Data Link\n\nCitations\nAmerican Kennel Club. “American Kennel Club.” American Kennel Club, 2017, https://www.akc.org/.\nrfordatascience. “TidyTuesday Data For 2022-02-01.” GitHub, https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-02-01."
   },
   {
     "objectID": "simpson_episodes.html#references",
@@ -186,7 +186,7 @@
     "href": "office_lines.html#references",
     "title": "The Office Quotes",
     "section": "References",
-    "text": "References\nThe Office data has been scraped from a website called Office Quotes that is currently down. The data was scraped and reported in TidyTuesday."
+    "text": "References\nThe Office data has been scraped from a website called Office Quotes that is currently down. The data was scraped and reported in TidyTuesday.\n\nCitations\n“Welcome to OfficeQuotes.Net.” OfficeQuotes.Net, https://www.officequotes.net/.\nFabriziocominetti/The-Office. “The Office GPT & Sentiment.” Github, https://github.com/fabriziocominetti/the-office."
   },
   {
     "objectID": "UK_Weather.html#references",

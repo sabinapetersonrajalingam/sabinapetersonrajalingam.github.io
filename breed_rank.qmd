@@ -42,6 +42,6 @@ The Breed Rank figure above compares the dog breed rankings from the year 2013 a
 The Breed Rank data comes from [Breed Rankings Dataset from Kkakey](https://github.com/kkakey/dog_traits_AKC/blob/main/README.md) courtesy of [American Kennel Club](https://www.akc.org/). The data has been made available by KKakey through the [TidyTuesday Data Link](https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-02-01)
 
 #### Citations
-American Kennel Club. “American Kennel Club.” *American Kennel Club*, 2017, https://www.akc.org/. Accessed 5 Dec. 2026.
+American Kennel Club. “American Kennel Club.” *American Kennel Club*, 2017, https://www.akc.org/. 
 
-rfordatascience. “TidyTuesday Data For 2022-02-01.” *GitHub*, https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-02-01. Accessed 10 Dec. 2026.
+rfordatascience. “TidyTuesday Data For 2022-02-01.” *GitHub*, https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-02-01. 

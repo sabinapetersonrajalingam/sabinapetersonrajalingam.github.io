@@ -16,7 +16,7 @@ The Office data set has information on all of the lines spoken in the American s
 library(tidyverse)
 library(ggplot2)
 
-office_lines <- read.csv("the-office_lines.csv")
+office_lines <- read.csv("the-office_lines.csv") # reading the TidyTuesday link to convert to a table in R
 ```
  
 
@@ -26,14 +26,14 @@ office_lines <- read.csv("the-office_lines.csv")
 The code below gives you a ranking of each character, calculating the length of lines for each character from The Office. I calculated the length of each line for each character and the summed up the length of all of their lines. 
 
 ```{r}
-office_lines_changed <- office_lines |>
+office_lines_changed <- office_lines |> # creating a new table 
   group_by(Character) |>
-  mutate(line_length = str_length(Line))|>
-  summarize(total_length = sum(line_length, na.rm = TRUE)) |>
+  mutate(line_length = str_length(Line))|> # calculates the line of each character
+  summarize(total_length = sum(line_length, na.rm = TRUE)) |> # sums up all of the lines of each character
   arrange(desc(total_length))
 
 office_lines_changed |>
-  head(10)
+  head(10) # shows only the first 10 characters with the longest lines
 ```
 
 ---
@@ -46,7 +46,7 @@ One of the most common phrases that is repeated in The Office is "That's what sh
 office_lines |>
   mutate(Line = str_to_lower(Line))|>
   group_by(Character) |>
-  summarize(exclaim_counter = sum(str_count(Line, "that['’]s what she said")))|>
+  summarize(exclaim_counter = sum(str_count(Line, "that['’]s what she said")))|> # finding the quote (using either ' or ’ apostrophe)
   arrange(desc(exclaim_counter))
 ```
 
@@ -60,7 +60,7 @@ In The Office, the paper company the characters all work for is called "Dunder M
 
 ```{r}
 office_lines |>
-  mutate(new_company = str_replace_all(Line, "Dunder Mifflin", "Blunder Muffin")) |>
+  mutate(new_company = str_replace_all(Line, "Dunder Mifflin", "Blunder Muffin")) |> # replacing the first string with the second string
   filter(str_detect(new_company, "Blunder Muffin")) |>
   select(new_company) |> 
   head(2)
@@ -75,8 +75,8 @@ One of my favorite characters is Dwight Schrute. He is known as one of the most 
 
 ```{r}
 office_lines |>
-  filter(str_detect(Line, "\\bDwight\\b"))|>
-  na.omit() |>
+  filter(str_detect(Line, "\\bDwight\\b"))|> # using the boundary regular expression to find lines with the word "Dwight" in it
+  na.omit() |> # removes missing values
   select(Line)|>
   head(4)
 ```
@@ -89,7 +89,7 @@ The great love story of the sitcom is the story of Jim and Pam. In the code belo
 
 ```{r}
 office_lines |>
-  summarize(jam_count = sum(str_detect(Line, "Jim.+Pam|Pam.+Jim"), na.rm = TRUE)) 
+  summarize(jam_count = sum(str_detect(Line, "Jim.+Pam|Pam.+Jim"), na.rm = TRUE)) # using another regular expression to find lines with Jim and Pam in it
 ```
 
 
@@ -97,11 +97,14 @@ office_lines |>
 
 # Length of The Office Quotes
 ```{r}
+#| fig-alt: "Bar chart with characters, Michael, Dwight, Jim, Andy, Pam, and other. The figure shows characters on the x-axis and the total length of their lines throughout the 9 seasons. The other category has the greatest total length of lines because it encapsulates all other characters. Aside from the other category Michael has the greatest total length of lines, followed by Dwight, Jim, Andy, and then Pam."
+
+
 office_lines_changed <- office_lines_changed |>
-  mutate(Character = fct_lump(Character, n = 5, w = total_length))
+  mutate(Character = fct_lump(Character, n = 5, w = total_length)) # keeps the biggest 5 characters in terms of length of lines
   
 office_lines_changed <- office_lines_changed |> 
-  mutate(Character = fct_reorder(Character, total_length, .desc = TRUE))
+  mutate(Character = fct_reorder(Character, total_length, .desc = TRUE)) # reorders the character order to the highest to lowest total length of lines aside from "other" category
 
 ggplot(office_lines_changed, aes(x = Character, y = total_length, fill = Character))+
   geom_col() +
@@ -119,10 +122,12 @@ If you wanted to see how big of a role each character has in The Office througho
 # Dwight Schrute Mentions
 
 ```{r}
+#| fig-alt: "Bar chart with seasons 1-9 on the x-axis and the number of mentions of the character Dwight on the y-axis. The figure shows that Dwight is mentioned the most in seasons 2,3,5, and 7."
+
 office_lines_dwight <- office_lines |>
   group_by(Season) |>
   summarize(dwight_string = sum(str_detect(Line, "Dwight"))) |>
-  mutate(season_factor = factor(Season))
+  mutate(season_factor = factor(Season)) # adds a new column that is stored by a categorical value (factor) instead of numerical
 
 ggplot(office_lines_dwight, aes(x = Season, y = dwight_string, fill = season_factor))+
   geom_col()+
@@ -139,3 +144,8 @@ Using concept of tracking the times Dwight is mentioned in the Office, I plotted
 ## References 
 
 The Office data has been scraped from a website called [Office Quotes](https://www.officequotes.net/) that is currently down. The data was scraped and reported in [TidyTuesday](https://github.com/fabriziocominetti/the-office).
+
+#### Citations
+“Welcome to OfficeQuotes.Net.” *OfficeQuotes.Net*, https://www.officequotes.net/. 
+
+Fabriziocominetti/The-Office. “The Office GPT & Sentiment.” *Github*, https://github.com/fabriziocominetti/the-office. 
