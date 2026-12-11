@@ -51,7 +51,7 @@ ORDER BY num_stops DESC;
 ```
 
 ```{r}
-#| fig-alt: "Column plot of the number of police traffic stops in Saint Paul, MN by age group"
+#| fig-alt: "Column plot of the number of police traffic stops in Saint Paul, MN by age group. The different age groups are Under 18, 18-24, 25-34, 35-49, 50-64, 65+ and from the graph we can see that the age group with the highest number of stops were ages 25 to 34."
 library(ggplot2)
 library(dplyr)
 library(forcats)
@@ -95,7 +95,7 @@ ORDER BY subject_race, num_stops DESC;
 Figure 2 below displays the number of stops per both subject race and age. According to the graph, black people in Saint Paul were stopped by traffic police more than any other race. The plot could provide insights into how systemic racism is built into the police system. If we had more information on the reason for the stop and the specific data such as the speed the car was traveling or if the car was in condition to be classified as legal then we could probably make more inferences about racial bias in the data. However, it is important to note that Figure 2 does display a huge disparity in the number of stops between black people and people of other races. 
 
 ```{r}
-#| fig-alt: "Column plot of the number of police traffic stop in Saint Paul, MN by both race and age group"
+#| fig-alt: "Column plot of the number of police traffic stop in Saint Paul, MN by both race and age group. "
 library(ggplot2)
 library(dplyr)
 library(forcats)
