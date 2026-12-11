@@ -22,6 +22,8 @@ website:
         href: Police_Data.qmd
       - text: Presentation
         href: Presentation.html
+      - text: Extra Credit Shiny App
+        href: shiny.app.r
 
 format:
   html:
