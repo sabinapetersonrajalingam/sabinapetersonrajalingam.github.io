@@ -167,6 +167,7 @@ WHERE SUBSTR(date, 1, 4) = '2014'
 After unioning all 3 data sets I graphed Figure 3 below. According to Figure 3 the state that had the largest number of citations in 2014 is Texas. I imagine that the number of citations is higher because the Texas population is higher than both the Florida population and Washington population. Therefore, if there is a greater number of people in the state, you could infer that a larger number of citations written makes sense. 
 
 ```{r}
+#| fig-alt: "Column plot of number of citations issued in each state only using Texas, Florida, and Washington in 2014. Texas has the highest number of stops around 600,000."
 library(ggplot2)
 library(dplyr)
 
@@ -207,6 +208,7 @@ WHERE SUBSTR(date, 1, 4) = '2014'
 Figure 4 explores the citations per capita per each state in 2014. The graph shows that Texas has the greater number of citations issued per capita and it is significantly larger than both Florida and Washington. The outcome of the data makes me wonder what might cause this disparity. Maybe there is a greater push for policing in Texas or perhaps there are in general more police officers patrolling traffic. Perhaphs because Texas is greater geographically, there are more police officers and therefore more people give out citations.
 
 ```{r}
+#| fig-alt: "Column plot of number of citations per capita issued in each state only using Texas, Florida, and Washington in 2014. Texas has the highest number of stops per capita around 1000. It is significantly larger than both Florida and Washington."
 library(ggplot2)
 library(dplyr)
 
