@@ -1,7 +1,3 @@
----
-title: "Shiny App on UK Weather Data"
-format: html
----
 
 library(shiny)
 library(tidyverse)
