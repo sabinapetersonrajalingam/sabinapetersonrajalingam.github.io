@@ -1,10 +1,7 @@
 ---
-title: "Shiny App on Temperature"
+title: "Shiny App on UK Weather Data"
 format: html
 ---
-
-I decided to take Project 3 - Investigating UK Weather through Simulations - and create a shiny app that allows us to see the relationship between temperature 
-
 
 library(shiny)
 library(tidyverse)

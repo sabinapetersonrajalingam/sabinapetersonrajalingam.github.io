@@ -23,7 +23,7 @@ website:
       - text: Presentation
         href: Presentation.html
       - text: Extra Credit Shiny App
-        href: shiny.app.r
+        href: shiny.qmd
 
 format:
   html:
