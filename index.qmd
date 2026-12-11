@@ -10,6 +10,8 @@ about:
   - text: GitHub
     href: https://github.com/sabinapetersonrajalingam/sabinapetersonrajalingam.github.io
     target: _blank 
+  - text: Shiny App
+    href: https://sabinapr.shinyapps.io/project1/
 
 
 ---
