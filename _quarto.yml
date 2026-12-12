@@ -5,6 +5,7 @@ project:
 website:
   title: "Sabina Peterson Rajalingam"
   navbar:
+    background: "#2c5aa0"
     right:
     - text: Data Viz
       menu: 
@@ -25,11 +26,10 @@ website:
 
 format:
   html:
-    theme: 
+    theme:
     - cosmo 
     - brand
     css: styles.css
     toc: true
-
 
 

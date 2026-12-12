@@ -1,5 +1,5 @@
 ---
-title: "Sabina Peterson Rajalingam's Website"
+title: "Sabina Peterson Rajalingam"
 image: SabinaImage.jpeg
 2toc: false
 about:
