@@ -8,6 +8,11 @@ uk_weather <- readr::read_csv(
 
 ui <- fluidPage(
   titlePanel("Temperature vs Rainfall"),
+  p("The Shiny App explores the relationship between maximum temperature and rainfall
+    at UK weather stations, using historic Met Office data from TidyTuesday.
+    Select a month and a station below. Each point represents that month in one year. 
+    The dataset can be found in the UK Weather section on my website."),
+  hr(),  # horizontal line to separate the description from the app
   sidebarLayout(
     sidebarPanel(
       selectInput("month", "Select Month", choices = setNames(1:12, month.name)),
