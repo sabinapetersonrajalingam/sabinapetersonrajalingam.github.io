@@ -7,7 +7,7 @@ execute:
   message: false
 ---
 # Introduction
-The data used in this project comes from the [The Stanford Open Policing Project](https://openpolicing.stanford.edu/) which is a national repository containing information on traffice stops and the interactions bewteen police and citizens. The data was presented in their research paper The data repository contains 88 data tables of different cities across the nation. Each data table contains different pieces of information however most of them have information of type of stop, subject race, subject age, subject sex, and location. 
+The data used in this project comes from the [The Stanford Open Policing Project](https://openpolicing.stanford.edu/) which is a national repository containing information on traffice stops and the interactions bewteen police and citizens. The data was presented in their research paper which is published on their website. The data repository contains 88 data tables of different cities across the nation. Each data table contains different pieces of information however most of them have information of type of stop, subject race, subject age, subject sex, and location. 
 
 Thank you to the Stanford researchers that have collected this data and to Professor Hardin for providing this data.
 
